@@ -7498,6 +7498,589 @@ constexpr uint16_t Offsets_fr[TextCount * VariantCount] = {
     32788, 32788, 32788, 32805, 32805, 32805, 32861, 32861, 32861, 32874, 32874, 32874, 32888, 32888, 32888, 2487, 2487, 2487, 32905, 32905, 32905, 32911, 32911, 32911,
     32916, 32916, 32916, 32929, 32929, 32929, 32942, 32942, 32942,
 };
+// Slovak: 27764 bytes of text.
+constexpr char Text_sk[] =
+    "\000ACQUISITION\000{0} codes\000{0} for RUN\000Always on\000Amplitude\000"
+    "Amplitude clamped to shape limit\000{0} V (max {1}) nom.\000ANALOG LAYOUT\000Analog zero\000"
+    "Bode (FRA)\000Center channels\000Colors\000Cursors\000Decoder\000Display\000Layout\000"
+    "Rearm Single\000Reset pan\000Save waveform CSV.gz\000Save waveform RAW.gz\000FFT spectrum\000"
+    "FFT settings\000ANALYZE\000Trigger 50%\000All elements reset to base\000Default\000Element\000"
+    "Element reset to base\000Font\000Reset all\000Reset element\000Scheme\000Style\000DAC codes\000"
+    "AWG: the waveform's DAC codes 0-4095\000Codes 8-bit\000"
+    "AWG: codes 0-4095 sent as module bytes 0-255\000gain\000interleave\000PWM\000zero\000Auto\000"
+    "Classic: hold setup\000Quick: tap setup\000Keep 0 V\000code above 4095\000fewer than 2 codes\000"
+    "fewer than 20 codes\000AWG file\000{0}, {1} pts\000file larger than 64 KiB\000AWG FILES\000"
+    "Line {0}: {1}\000line too long\000Loaded {0}: {1} points\000Loading {0}...\000"
+    "waveform memory taken\000more than 1024 codes\000more than 255 codes\000None: MENU to load\000"
+    "not a code 0-4095\000Not loaded: {0}\000not a text file\000USB data, {0} pts\000Back\000"
+    "Full record (every point)\000Screen (visible window, fast)\000CHG\000Icon\000Percent\000"
+    "Volts\000Buttons\000Dial\000Frequency\000Measurements\000Preview\000Reading\000Waveform\000"
+    "above Nyquist\000alias\000at {0}\000Averages\000Bandwidth\000{0} gain\000f0 {0} gain\000"
+    "{0} {1}\000CH1 clipped\000CH1 clip\000CH2 clipped\000CH2 clip\000FRA CSV CANCELLED: SHUTDOWN\000"
+    "Bode CSV not saved: {0}\000Bode CSV saved: {0}\000Custom high code\000Custom low code\000"
+    "-3 dB high\000-3 dB low\000Done\000Drive\000Drive {0}: sine, DAC codes {1}-{2}\000GEN: {0}\000"
+    "Drive from GEN: sine, {0} level\000Drive: sine, {0} level\000"
+    "Drive from GEN: sine, {0} (module nominal)\000{0}: {1}/{2} valid\000{0} {1}/{2}, {3} valid\000"
+    "Fail\000too few cycles\000few cyc\000fewer averages\000From GEN\000Gain\000Gain margin\000"
+    "gain dB\000phase {0}\000incomplete record\000short rec\000#{0} invalid: {1}\000low CH2\000"
+    "Measuring the first point\000no capture\000no rec\000No points: F1 Run\000no CH1 reference\000"
+    "no ref\000No run yet: F1 Run\000no tone\000Notch\000Notch width\000notch\000part avg\000Peak\000"
+    "peak\000Phase\000Phase margin\000Plot\000#{0}  {1}  invalid: {2}\000"
+    "#{0}  {1}  {2} dB  phase {3}  low CH2\000Points/decade\000Results\000"
+    "Margins: the smallest; -- none qualifies\000-3 dB: each side's passband, from the notch\000"
+    "-3 dB: nearest each side of the peak\000, avg {0}\000Run {0}-{1}, {2}/dec, settle {3} ms\000"
+    "Run sweep\000Save CSV\000Settle\000Show plot\000Start\000Stop\000Sweep {0}/{1}\000Gain dB\000"
+    "Phase {0}\000uncalibrated\000no cal\000360 MHz start not confirmed; 200 MHz active\000"
+    "360 MHz start not confirmed; run mode set to 200 MHz\000"
+    "360 MHz not started: boot guard unavailable; 200 MHz active\000Calibration disk unavailable\000"
+    "Cannot preserve invalid gain JSON\000Cannot preserve invalid hardware zero JSON\000"
+    "Cannot preserve invalid interleave JSON\000Cannot preserve invalid zero JSON\000"
+    "Cannot read gain JSON\000Cannot read hardware zero JSON\000Cannot read interleave JSON\000"
+    "Cannot read scope zero JSON\000Cannot save gain JSON\000Cannot save hardware zero JSON\000"
+    "Cannot save interleave JSON\000Cannot save scope zero JSON\000"
+    "Gain loaded; file restore failed\000Hardware zero loaded; file restore failed\000"
+    "Interleave loaded; file restore failed\000Invalid gain correction\000Invalid hardware zero\000"
+    "Invalid interleave offset\000Invalid zero correction\000Zero loaded; file restore failed\000"
+    "Calibration JSON archived (*.bad):{0}\000Calibration\000Cancel\000Captured\000Analyze\000"
+    "Cursor\000Output\000Params\000Position\000Rise/Fall\000AWG\000Invalid\000Pos sine\000Trigger\000"
+    "Zoom {0}\000CH1 is the last channel on\000CH2 is the last channel on\000Channel\000CH{0} Off\000"
+    "Off, CH{0} {1} pts\000On, {0} pts\000CH{0} readout {1}\000CH2 (input 1)\000CH1 (input 2)\000"
+    "CHANNEL\000Codes 0-4095 as 8-bit\000Color\000Amber\000Black\000Blue\000Green\000Red\000Cyan\000"
+    "Graphite\000Gray\000Navy\000Orange\000Paper\000Silver\000Sky\000Violet\000White\000Yellow\000"
+    "COLORS\000Access point\000IPv4 address\000AP password\000Min. client RSSI\000BLE PIN\000"
+    "BLE RSSI\000Bluetooth LE\000Connect\000Connecting\000Delete last\000Development Mode\000"
+    "Find Wi-Fi networks\000Local time\000Network\000{0} {1} dBm\000Never\000No reply\000Offline\000"
+    "Open\000Power\000Secured\000Fair\000Good\000{0} dBm ({1})\000Weak\000Sleep when idle\000"
+    "Space\000Starting\000Station\000Stopping\000SWD\000Sync time\000Time zone\000Wi-Fi TX power\000"
+    "Unsynced\000Update ESP\000UTC\000Waiting for capture\000Wi-Fi mode\000Wi-Fi SCPI\000"
+    "Wi-Fi RSSI\000Wireless SWD\000Power off\000POWER OFF?\000Open Recovery\000OPEN RECOVERY?\000"
+    "Save and restart\000RESTART DEVICE?\000High contrast\000Theme\000Auto (HD/Peak)\000Average\000"
+    "CH{0} below 5 kHz\000Capture CH{0} reference\000Clear history and reference\000"
+    "Clock correction\000Frequency counter\000Readings averaged\000Decimals\000Counter\000"
+    "Cursor A freq\000Cursor a level\000Cursor A time\000Cursor B freq\000Cursor b level\000"
+    "Cursor B time\000dBFS\000CH{0} digital gain\000CH{0} digital offset\000Envelope\000FFT\000"
+    "FFT averages\000FFT full rate\000FFT remove DC\000FFT scale\000FFT source\000THD\000"
+    "FFT window\000Frequency cursors\000Gate\000Glow\000Grid\000Axes\000Grid brightness\000Full\000"
+    "Major\000None\000HD mean\000History\000Infinite\000Interpolation\000CH{0} invert\000"
+    "Level cursors\000Linear\000MATH coupling\000No edges counted\000No signal\000"
+    "Off (density {0} s)\000Horizontal position\000Peak hold\000Persistence\000Points\000"
+    "Remove DC\000Capture rendering\000Samples\000Section\000Sinc\000Spline\000Square grid\000"
+    "Time cursors\000Timed edges\000Trace\000Trace f (~)\000Vectors\000View\000CH{0} visible\000"
+    "Voltage cursors\000Zoom\000FPS\000no signal\000Sample rate\000Coupling\000"
+    "CANNOT CHECK DECODE FILE NAME\000CANNOT CHECK FRA FILE NAME\000"
+    "CANNOT CREATE DECODE DIRECTORY\000CANNOT CREATE DECODE FILE\000CANNOT CREATE FRA DIRECTORY\000"
+    "CANNOT CREATE FRA FILE\000DECODE CSV BUSY\000DECODE CSV CANCELLED\000DECODE CSV DISK FULL\000"
+    "DECODE CSV FINALIZE FAILED\000DECODE CSV SYNC FAILED\000DECODE CSV WRITE FAILED\000"
+    "DECODE FILE NAME LIMIT REACHED\000FRA CSV CANCELLED\000FRA CSV DISK FULL\000"
+    "FRA CSV FINALIZE FAILED\000FRA CSV: INVALID RUN\000FRA CSV LINE TOO LONG\000"
+    "FRA CSV: NO POINTS\000FRA CSV SYNC FAILED\000FRA CSV WRITE FAILED\000"
+    "FRA FILE NAME LIMIT REACHED\000NOT ENOUGH FREE SPACE\000STORAGE NOT AVAILABLE\000Freq A\000"
+    "Freq B\000Frequency+Level\000Level\000Level a\000Level b\000Time\000Time A\000Time B\000"
+    "Time+Level\000Custom RGB\000DAC codes 0-4095\000DAC max\000DAC min\000"
+    "{0} {1} bd applied ({2} ok, {3} bad)\000Bit time out of range at this Fs\000cancelled\000"
+    "A source channel is off or not recorded\000Source AC coupled: set DC on CH1 and CH2\000"
+    "Decoded CSV busy: an export runs\000DECODE CSV CANCELLED: SHUTDOWN\000decoding\000"
+    "Decoding the record...\000DETAIL  Up/Down scroll  MENU/F4 back\000{0} ev #{1}\000HOLD first\000"
+    "measuring {0}%\000MENU: measure\000No events in this record\000no result\000"
+    "Source not calibrated: no threshold\000no sure rate\000none: {0}\000"
+    "No complete decode to save\012{0}\000Decoder off: no decode to save\000"
+    "Decoded result unreadable: not saved\000Saving CSV: {0} {1} ev, record {2}\000"
+    "Threshold outside the source's range\000Not decoded by this firmware\000Split\000Wave+Ann\000"
+    "Waiting for a record\000After a pause\000Auto ({0} %, min {1} V)\000Auto ({0} % of swing)\000"
+    "Baud\000Bit order\000Bit rate\000Checksum\000Classic\000Complete\000Data bits\000Data\000"
+    "Detect baud\000Data+ CH1 - Data- CH2\000Bidirectional\000Unidirectional\000Enhanced\000"
+    "FD data rate\000FD data SP\000Hysteresis\000Hysteresis mV\000ID {0} bytes\000Length of ID\000"
+    "Low (inverted)\000Idle level\000Inverted (idle low)\000{0} line\000Live\000"
+    "Live is not available yet: Complete\000Live (unavailable)\000LSB first\000Manual (mV)\000"
+    "Manual start\000Min pulse\000MSB first\000Normal (idle high)\000"
+    "Classical and ISO CAN FD by FDF; data rate after BRS\000"
+    "250 kbaud 8N2; BREAK >= 88 us, MAB >= 8 us\000Decoder off: the Scope as it is\000"
+    "DC coupling; negative idle, threshold near 0 V\000"
+    "CH1 Data+, CH2 Data-, both DC; idle CH1 > CH2\000"
+    "SPI without CS: words from pauses or a manual start\000"
+    "Baud: Up/Down standard rates, Left/Right fine\000Decodes the record on show, whole\000Parity\000"
+    "Even\000Mark\000Odd\000Pause\000point {0}\000Receiver RO on CH1/CH2\000RXD on {0}\000"
+    "Sample point\000SCLK / data\000SCLK CH{0}, data CH{1}\000SDA / SCL\000SDA CH{0}, SCL CH{1}\000"
+    "SPI mode\000Start point\000Stop bits\000{0} thr\000{0} thr {1}\000DECODER\000Update\000"
+    "Wave + annotations\000Decoder only\000Word bits\000Word start\000Higher sample rate\000"
+    "Longer record\000Deep memory\000Density\000Density color\000Density duration\000Mono\000"
+    "x1000 counts\000DIGITAL LAYOUT\000Disabled\000function\000group key\000key\000range\000"
+    "Multimeter {0} command was not confirmed\000Factory: DAC <1kHz\000{0}, now {1}\000PWM always\000"
+    "Duty\000Enabled\000IBM\000Segment\000Factory\000Field\000Frequency clamped to shape maximum\000"
+    "Draft\000{0} (max {1})\000FREQUENCY\000From the counter\000Capacitance\000Continuity\000"
+    "AC current\000DC current\000Diode\000Diode + Beep\000AC milliamps\000DC milliamps\000"
+    "AC millivolts\000DC millivolts\000Resistance\000Thermocouple\000AC voltage\000DC voltage\000"
+    "Apply the reference to the tip\000Apply {0} to the CH{1} tip\000At ADC limit\000"
+    "Gain calibration\000GAIN CALIBRATION\000Cell\000CONNECT CH{0} TIP TO GND\000Correction\000"
+    "failed: tip level outside zero range\000failed: correction outside 0.8..1.25\000"
+    "failed: reference span not 40..110 codes\000failed: input at the ADC limit\000"
+    "failed: reference of the wrong sign\000failed: span under 40 codes\000"
+    "failed: input not stable\000Ground\000Input\000Keep the probe tip on GND\000"
+    "Keep the reference on the tip\000MATCH CHANNEL GAIN\000Measured span\000No factory scale\000"
+    "none\000{0} (now {1})\000Outside zero range\000{0} {1}%\000{0}:{1} (input CH{2})\000"
+    "Reference applied\000Reference voltage\000Disconnect signal and touch tip to GND\000"
+    "Retry ground\000Save or cancel the result\000{0} codes (over 110)\000{0} codes (under 40)\000"
+    "Step\000CH{0} ground\000CH{0} reference\000CH{0} retry ground\000CH{0} review\000"
+    "CH{0} wait reference\000Unstable\000Applied {0}\000Applied {0}, {1} pts at {2}\000"
+    "Generator off: frequency above this clock's DAC limit\000"
+    "Generator stopped: DMA transfer error\000Generator stopped: DAC underrun\000Fixed\000"
+    "GENERATOR LAYOUT\000NO ACK\000GEN {0}\000GEN {0} {1}, ADC max /2\000GEN {0} {1}\000GEN on\000"
+    "OUTPUT ERROR\000{0} pts\000PREVIEW\000REPETITION RATE\000SENDING\000SET FREQUENCY\000"
+    "Hardware zero\000Keep both Scope inputs grounded\000HARDWARE ZERO\000"
+    "Zero: ground inputs. Gain: DC reference\000Volts at the probe tip, ratio once\000"
+    "HIGH ADC offset, new CH1 records\000USB data only at 200 MHz, no restart\000"
+    "USB / active output inhibit auto off\000AUTO and F2/F4 holds on the Scope screen\000Delay\000"
+    "Delayed\000{0} digits\000Min readings\000Auto HOLD skips near-zero V/A/F\000"
+    "HOLD: countdown, then one reading\000HOLD: the reading at the key\000"
+    "HOLD: waits for one stable reading\000Rearm threshold\000Hold\000Stable\000Stable band\000"
+    "Stable time\000HOLD\000Zero threshold\000IMAGE\000{0}, active\000{0}, active uncal.\000"
+    "Auto: CH1, 10/25 ns\000Auto: factory rules\000Interleave offset cancelled\000"
+    "Cannot save interleave offset\000Input at the ADC limit: ground CH1, not saved\000"
+    "Interleave offset interrupted: not saved\000No records: interleave offset not saved\000"
+    "Input not quiet ({0} codes): ground CH1\000Interleave offset {0} saved ({1} MHz)\000"
+    "On: CH1 alone\000Interleave offset out of range: not saved\000CH2 on\000GEN DAC\000Roll\000"
+    "run mode\000trial\000{0}, waits: {1}\000Invert\000MCU live\000MCU at startup\000"
+    "Set \302\260C\000Startup\000{0} --\000{0} {1} \302\260C\000Position {0}\000LAYOUT\000Custom\000"
+    "Custom DAC {0}-{1}\000DAC {0}-{1}, factory label {2}V\000Dedicated\000High\000Low\000"
+    "Amplitude {0} V, module nominal\000PWM logic level, factory label {0}V\000Locked\000{0} bad\000"
+    "Duration\000duration\000error\000manual\000mode change\000ended\000shutdown\000storage full\000"
+    "Estimate\000Event\000Event band\000Interval\000"
+    "A record each time the reading leaves its band\000A row each interval: min, max, avg\000"
+    "Recording: changes apply to the next session\000REC {0}\000{0} rec\000{0} rows, {1} KB\000"
+    "Saved sessions\000Saving session\000Saving {0}\000Start session\000Stop session\000"
+    "{0} {1}  {2}  {3}\000Too long: {0} rows max\000unfinished\000Up to {0} KB\000Manual\000"
+    "Both tips on one stable square\000Correct\000Edge delta CH1/CH2\000First pass\000Fit {0}/{1}\000"
+    "Plateaus not flat: compensate the probes\000Correction outside 0.8..1.25: check probes\000"
+    "Keep both tips on the source\000Measure\000Measure again\000"
+    "Need a square with full plateaus on screen\000No fresh capture: RUN\000Pass {0} {1}%\000"
+    "Probes CH1/CH2\000Probes differ\000Probes swapped\000Probe ratio separated\000Reference\000"
+    "Reference frequency\000Resolution\000Input at the ADC limit: raise V/div\000"
+    "Save, or swap probes to cancel them\000Settings changed: measure again\000Sine error / limit\000"
+    "Under 60 codes: lower V/div\000Span CH1/CH2\000Swap probes\000Swap needs equal probe ratios\000"
+    "Swap the probes, both on the source\000CH{0} to CH{1}\000AC RMS\000Amplitude (Top - Bottom)\000"
+    "Bottom (robust low)\000Hardware frequency / FCNT\000Maximum\000Mean\000Minimum\000"
+    "Measure over\000Peak to peak\000Period\000Pulses (rising edges)\000RMS\000Top (robust high)\000"
+    "MEASUREMENT\000MEASUREMENTS\000Measuring...\000Free\000GUI heap\000Heap\000"
+    "Peak {0}, largest free block {1}\000Peak {0}, largest block {1}\000Peak {0}, block {1}\000"
+    "{0} free is stack room; the GUI heap is in {1}\000{0} free: stack; GUI heap in {1}\000Size\000"
+    "Static, KiB\000KiB\000Used\000Analog\000Bar graph\000Bar scale unit\000Base colors\000"
+    "Base digits\000CSV logging\000Diode tones\000INVALID\000Junction source\000LIVE\000"
+    "Manual junction\000Measurement\000NO VALUE\000OVERLOAD\000Primary\000Range {0}\000Range\000"
+    "Range unavailable\000Relative\000REL ref: controller\000REL ref {0}\000Reset statistics\000"
+    "Serial 115200\000Session log\000STALE\000Statistics\000Temp units\000Thermocouple type\000"
+    "Trend\000Waiting\000Trigger level and pretrigger 50%\000"
+    "50% needs a completed channel capture\000Pretrigger 50%; level needs a capture\000"
+    "{0} min (old)\000Mode\000More \342\206\223\000360 MHz not started: boot guard unavailable\000"
+    "A file is open over USB\000All\000All four profile slots are used\000"
+    "Any DC on an input is taken as offset\000Apply the requested sine to CH1\000Auto cancelled\000"
+    "Auto: cannot apply acquisition\000Auto needs factory calibration\000Auto: no signal\000"
+    "Auto: no stable capture / timeout\000Auto setup...\000Auto setup complete\000"
+    "Auto: signal outside range\000AWG memory in use over USB\000"
+    "Bad settings archived; backup copy restored\000Bad settings archived; defaults written\000"
+    "Bad theme archived; defaults restored\000Bad theme archived; previous copy restored\000Bode\000"
+    "Bode: a CSV is being saved\000Bode: cannot start\000Bode closed: restoring GEN\000"
+    "Bode closed, Scope restored\000BODE (FRA)\000Bode: GEN amplitude is 0 V\000"
+    "Bode: GEN did not confirm its restore: check GEN\000Bode: instrument busy, restoring\000"
+    "Enable CH1 and CH2 for Bode\000Turn Interleave CH1 off for Bode\000"
+    "Press RUN first: Bode needs a running capture\000Bode needs the Scope (not Remote)\000"
+    "Bode: no CSV while shutting down\000Bode: nothing finished to save\000"
+    "Bode: restore refused: check GEN and the Scope\000Bode: saving CSV...\000"
+    "Bode: saving the CSV, the next sweep after it\000Bode: Stop must be above Start\000"
+    "Bode stopped: capture refused\000Bode stopped: generator did not confirm the frequency\000"
+    "Bode stopped: generator refused the frequency\000Bode stopped: USB Remote\000"
+    "Bode stopped: repeated DAC underrun\000Bode stopped: the capture was taken over\000"
+    "Bode: the drive's codes are not valid\000Bode: the last sweep's restore is pending\000"
+    "Both channels on, same V/div, DC\000Calibrate Interleave offset first\000Calibration failed\000"
+    "Calibration JSON repaired\000Calibration loaded for new captures\000"
+    "Cannot arm single capture\000Cannot change interleave now\000CANNOT CHECK SCREENSHOT NAME\000"
+    "Cannot close image\000CANNOT CREATE DEFAULT THEME JSON\000Cannot create /openosc/AWG\000"
+    "CANNOT CREATE SCREENSHOT FILE\000CANNOT CREATE SCREENSHOTS DIRECTORY\000"
+    "Cannot delete session\000Cannot enable output\000Cannot load calibration JSON\000"
+    "Cannot open file\000Cannot open image\000Cannot open session\000Cannot open session file\000"
+    "CANNOT PRESERVE INVALID SETTINGS\000CANNOT PRESERVE INVALID THEME\000"
+    "Cannot read /openosc/AWG\000CANNOT READ SETTINGS JSON\000Cannot read the LOGS directory\000"
+    "CANNOT READ THEME JSON\000CANNOT READ THEME RESOURCES\000"
+    "Cannot retain HOLD frame: release USB waveform\000Cannot run: the record is in use\000"
+    "CANNOT SAVE DISPLAY JSON\000Cannot save profile. Retry.\000CANNOT SAVE SETTINGS JSON\000"
+    "Cannot save zero selection; unchanged\000Cannot start CSV logging\000"
+    "Cannot start the session\000Cannot start waveform save\000Cannot stop generator\000"
+    "Cannot switch measurement hardware\000Capture rate\000Capture settings changed. Start again.\000"
+    "Center trigger needs Y-T\000CH1: DUT input, CH2: DUT output\000CH1 reference captured\000"
+    "CH2 reference captured\000Check generator frequency.\000Check sine level and frequency.\000"
+    "Checks CH1/CH2 across all ranges\000CLEAR SCREENSHOTS?\000CLEAR WAVEFORMS?\000"
+    "Clock did not lock; 200 MHz fallback\000Clock did not lock; previous mode restored\000"
+    "Clock failure: running on HSI, restart\000Companion asleep\000"
+    "Companion asleep after inactivity\000Choose Find Wi-Fi networks to set up Station\000"
+    "Companion command unavailable\000Companion DMA error\000Companion link release unconfirmed\000"
+    "Companion link timed out\000Companion off\000Companion pins or clock unavailable\000"
+    "Wireless module refused the request\000Wireless module did not confirm sleep\000"
+    "CSV logging failed\000Cursors need a Y-T or FFT view\000Delete\000Delete all screenshots\000"
+    "Delete all waveforms\000Delete selected image\000Delete selected session\000"
+    "Delete selected waveform\000DELETE THIS IMAGE?\000DELETE THIS SESSION?\000"
+    "DELETE THIS WAVEFORM?\000"
+    "No baud rate: bits too short to sample\012Raise the sample rate, then HOLD and MENU\000"
+    "Detect baud cannot measure\012{0}\000Detect baud: check the source and scale\000"
+    "Detect baud: decoder busy\012Wait until it finishes, then MENU again\000"
+    "No baud rate: too few clean edges\012Capture more characters or check the threshold\000"
+    "Detect baud needs a held record\012Capture a few characters, press HOLD, then MENU\000"
+    "No baud rate decodes cleanly\012Check data bits, parity and stop bits, or capture more characters\000"
+    "Two baud rates fit this record\012Capture other characters or set Baud by hand\000"
+    "Development Mode keeps power on\000Disable hardware + software\000Disable user gain\000"
+    "DISCONNECT SCOPE INPUTS?\000Disconnect SWD debugger before enabling\000"
+    "Disconnect the tip from the signal\000DMM function selection failed\000"
+    "DMM stopped responding: restarted\000Drawing...\000Enable RUN and finish other operations\000"
+    "Enable RUN and stop GEN / other operations\000Enable USB controller first\000Exit\000"
+    "Expected span must be 40..110 codes\000Factory calibration required\000"
+    "Factory calibration unavailable\000"
+    "Factory calibration unavailable\012Scope readings use approximate defaults\000"
+    "Factory gain applies to new captures\000Factory gain selected: saved cells would return\000"
+    "Factory interleave offset saved\000Factory zero applies to new captures\000"
+    "File larger than 64 KiB\000File read failed\000Finish active operations first\000"
+    "Finish data transfer first\000Finish HOLD, calibration or recording first\000"
+    "Finish the running operation first\000Finish screenshot first\000"
+    "Finish the calibration first\000Finish waveform save first\000Finishing files...\000Fit\000"
+    "Fit exceeds calibration limits.\000Gain calibration unavailable / busy\000"
+    "Gain JSON not saved; unchanged\000Gain JSON unread or disk unavailable\000"
+    "Gain JSON unread or not saved; unchanged\000Gain match cancelled\000"
+    "Gain saved; applies to new captures\000GEN on DAC: Scope max sample rate /2 while it runs\000"
+    "Generator busy: try again when GEN is set\000Generator clock unknown: switch GEN on and off\000"
+    "Generator fault: switch it off and on\000Generator in use\000"
+    "Generator state unconfirmed: set output in GEN\000GROUND BOTH SCOPE INPUTS?\000GROUND CH1?\000"
+    "Handing lines over to SWD\000Hardware stop failed; restart required\000"
+    "Hardware zero in force: use factory zero first\000High unavailable; Normal active\000"
+    "History and reference cleared\000Hold for auto setup\000Hold for Zoom & Pan\000"
+    "HOLD needs a valid reading\000HOLD needs the DMM\000HOLD only\000Hold to power off\000"
+    "Idle power off in 20 seconds\000Image read failed\000Image: USB screen transfer in progress\000"
+    "In\000Input overflow; press again\000Interleave auto\000Interleave calibration cancelled\000"
+    "Interleave JSON not saved; unchanged\000Interleave off\000Interleave offset saved\000"
+    "Interleave on: CH1 alone\000INVALID DISPLAY OPTIONS\000Invalid or damaged PNG\000Jump\000"
+    "Language fonts not found; install the firmware .OSC in Recovery\000List\000Load\000"
+    "Loading image...\000LOGS directory read failed\000Low battery: power off in 20 seconds\000"
+    "Main\000Maximum zoom\000Measure interleave offset\000Measure tone\000"
+    "Measurement command busy\000Measuring interleave offset...\000"
+    "Meter did not report a manual range\000Minimum zoom\000Need a clean sine. Check signal.\000"
+    "Needs CH1 alone at 10/25 ns, no Roll/GEN\000Needs Interleave active and trigger Auto\000"
+    "No AWG on this generator\000No AWG waveform loaded\000No CSV files\000No DMM sessions\000"
+    "No file open\000No file selected\000No fresh capture. Retry.\000No image selected\000"
+    "No interleave offset on this model\000No interleaved capture on this model\000"
+    "No markers in this sweep yet\000No record to move\000No record to zoom\000No records\000"
+    "No storage: settings will not save\000No waveform selected\000No waveforms\000"
+    "Not a session file\000Not applied\000Not applied: unsupported output frequency\000"
+    "Not applied: unsupported sample rate\000Not applied: unsupported waveform/frequency/duty\000"
+    "Not enough free space for this session\000Not enough memory for the file list\000"
+    "Not enough memory for the session list\000Not enough memory for the waveform list\000"
+    "Not loaded: waveform memory or rate unavailable\000"
+    "Offset in force for new records (not saved)\000Offset outside +-16 codes\000"
+    "Other files in CAPTURES are kept\000Out\000PNG ENCODING FAILED\000Pretrigger: not in Roll\000"
+    "Profile failed the tone checks.\000Profile file invalid\000Profile saved. Restart to apply.\000"
+    "Protocol\000Range command busy\000RAW UNAVAILABLE: Jump needs the decoded record held\000"
+    "Recording cancelled; opening Recovery\000Recording cancelled; powering off\000"
+    "Reduce sine level or change CH1 scale\000Reference needs a completed frame\000"
+    "Reference needs a visible Y-T channel\000REL needs a valid current reading\000"
+    "Release HOLD to change function\000Release USB waveform to restore\000"
+    "Restart after saving to apply\000Restart refused; 360 MHz guard unavailable: 200 MHz active\000"
+    "Restart refused; clock failure: running on HSI, restart\000"
+    "Restart refused: settings not saved; power off or Recovery\000"
+    "Restart refused: storage not finished; power off or Recovery\000Restore and restart\000"
+    "RESTORE SETTINGS?\000Run\000Run mode already active\000Run mode applied\000"
+    "Run mode applied; restart acquisition\000Run mode busy: finish the current operation\000"
+    "Run mode not changed; acquisition stopped\000Save profile\000Saved at power-off\000"
+    "Saved DMM range could not be applied\000Saved gain values are kept\000"
+    "Saved interleave offset in force\000Saved zero values are kept\000Saving session...\000"
+    "Saving waveform...\000Scan again\000Scanning...\000Screenshot: acquisition busy\000"
+    "SCREENSHOT CANCELLED\000SCREENSHOT FINALIZE FAILED\000SCREENSHOT NAME LIMIT REACHED\000"
+    "Screenshot not finished; opening Recovery\000Screenshot not finished; powering off\000"
+    "SCREENSHOT SYNC FAILED\000Screenshot: USB screen transfer in progress\000"
+    "Screenshot workspace busy\000SCREENSHOT WORKSPACE BUSY\000SCREENSHOT WRITE FAILED\000"
+    "Select a network\000Select Scope before calibration\000Select Scope first\000"
+    "Serial output busy; turn GEN off\000Serial output failed\000Session file read failed\000"
+    "Session file seek failed\000Session needs a DMM reading first\000"
+    "SETTINGS DISK IS NOT AVAILABLE\000Settings not saved; opening Recovery\000"
+    "Settings not saved; powering off\000Settings restored from a backup copy\000Setup\000"
+    "Software zero off; hardware zero kept\000Steady input; this clock only\000"
+    "Stop GEN / calibrate\000Stop GEN / measure\000Stop GEN / set offset PWM\000"
+    "Storage error: settings may not save\000Storage full: settings will not save\000"
+    "Storage not available\000Storage not finished; opening Recovery\000"
+    "Storage not finished; powering off\000SWD active on Wi-Fi / Bluetooth\000"
+    "SWD handoff timed out\000Sweep\000Table\000The last session is still being saved\000"
+    "Theme loaded\000Theme loaded; plot changes discarded\000"
+    "THEME RESTORED; CANNOT WRITE THEME JSON\000Theme restored from previous copy\000"
+    "Thermocouple: set Manual junction in MENU\000"
+    "Too many rows: longer interval or shorter duration\000Longest trend window\000"
+    "Shortest trend window\000Trigger centered\000Turn Interleave CH1 on first (Performance)\000"
+    "Turn the output off or select AWG first\000Type {0}: junction {1}..{2} \302\260C\000Unit\000"
+    "Unsupported or damaged BMP\000Unsupported or damaged PNG\000Unsupported output frequency\000"
+    "Unsupported output settings\000Unsupported sample rate\000"
+    "Unsupported waveform/frequency/duty\000USB Auto: no computer found\000USB controller Auto\000"
+    "USB controller enabled\000USB controller off\000USB Remote: hold MENU to exit\000"
+    "USB Remote off\000Use at least 8 characters\000Use CH1 Interleave, Auto and 10/25 ns\000"
+    "USE FACTORY GAIN?\000USE FACTORY ZERO?\000UTC synchronized\000"
+    "Waiting for network or browser time\000Waking the companion\000Waveform deleted\000"
+    "WI-FI NETWORKS\000WI-FI PASSWORD\000WIRELESS MODULE\000"
+    "XY needs CH1 + CH2 enabled and visible\000XY needs CH1 + CH2; Y-T active\000"
+    "Zero calibration unavailable / busy\000Zero JSON unread: Reload zero JSON first\000"
+    "Zero selection unavailable / busy\000Zoom & Pan needs a Y-T record\000"
+    "Zoom & Pan: not in Roll\000Zoom and pan reset\000Next {0}\000No completed capture\000NO DATA\000"
+    "No data\000No screenshots\000Not available\000Not measured\000Off\000On\000failed\000"
+    "save failed; previous kept\000saved\000timed out\000OFF\000ON\000ABOUT\000APPEARANCE\000"
+    "DEVICE\000DISPLAY\000FILES & USB\000GAIN\000INTERLEAVE OFFSET\000MEMORY\000PERFORMANCE\000"
+    "POWER\000SCOPE CALIBRATION\000SCOPE SHORTCUTS\000SETTINGS\000STORAGE\000TOOLTIPS\000Dark\000"
+    "Move view\000Move waveform\000PARAMETERS\000FFT SOURCE UNAVAILABLE\000FFT UNAVAILABLE\000"
+    "MATH N/A\000XY NEEDS CH1 + CH2\000Mode {0}; Scope {1}; GEN {2}; DMM {3}\000Preset\000Hybrid\000"
+    "Reference 1kHz\000Pretrigger at 100%\000Pretrigger at 0%\000Pretrigger {0} for RUN\000"
+    "Pretrigger {0}\000Probe\000AUTO\000MANUAL\000UNKNOWN\000Large\000Normal\000Ready\000"
+    "END OF RECORD\000END\000OUTSIDE RECORD\000OUTSIDE\000START OF RECORD\000START\000refused\000"
+    "Remote\000Home view\000Reset zoom & pan\000Restore last\000Restore last ({0})\000FAIL\000N/A\000"
+    "OK\000pending\000AVG value\000Background\000Bar / trend\000Card frame\000Card sign lit\000"
+    "Card signs\000Card text\000CH1\000CH2\000Dial arc\000Dial ticks\000Function sign\000"
+    "Info line\000Math\000MAX value\000MIN value\000Needle\000Panels\000Range / REL\000"
+    "AUTO / MANUAL\000Readouts\000Scale numbers\000Secondary\000Secondary text\000Selection\000"
+    "Stat names\000Tag text\000Text\000Rolling\000{0} MHz applied (exceeds spec)\000{0}: {1} MHz\000"
+    "HSI (saved {0})\000CPU {0} MHz  ADC {1}\000{0} MHz (saved {1})\000SAMPLE RATE\000Scale {0}\000"
+    "Scale / div\000Current\000Daylight\000SCOPE LAYOUT\000Image saved as {0}\000"
+    "Saving screenshot: {0}%\000Screenshots cleared: {0}/{1}\000Deleting images: {0}/{1}\000"
+    "SCREENSHOTS\000Empty\000Session log failed: {0}\000Session full, saved {0}\000SESSION LOG\000"
+    "Not a session\000Reading {0}%\000Recording {0}\000Session saved: {0}\000storage error\000"
+    "{0} unfinished\000DMM SESSIONS\000About\000Action unavailable\000Adjustment pop-ups\000"
+    "Advisory warnings\000Appearance\000AUTO key\000AUTO vertical offset\000Auto power off\000"
+    "Backlight timeout\000Battery\000Battery gain\000Battery offset\000Brightness\000"
+    "Clear screenshots\000Clear waveforms\000Clock indicator\000Completions\000Critical alerts\000"
+    "Device\000DMM: remember function\000Expected span\000F2 hold\000F4 hold\000Factory gain\000"
+    "Files & USB\000Gain in force\000Generator at startup\000Generator layout\0001 kHz reference\000"
+    "Hardware zero (PWM)\000Idle backlight\000In force\000Interleave CH1\000"
+    "Interleave gain & timing\000Interleave offset\000Invert scale keys\000Keep zoom\000Language\000"
+    "Left key in menus\000Match to other channel\000Memory\000Menu contrast\000Offset\000"
+    "Pan direction\000Settings\000Performance\000Power-off hold\000Progress\000"
+    "Reading digits size\000Record memory\000Recovery / USB files\000Reference at tip\000"
+    "Reference step\000Reload calibration JSON\000Reload settings JSON\000Reload theme JSON\000"
+    "Reset to factory\000Restart device\000Restore settings\000Run mode\000Save\000Saved\000"
+    "Saved: {0}\000Scope calibration\000Scope shortcuts\000Screenshots\000Software zero\000"
+    "Start measurement\000Storage\000Swap CH1/CH2\000Tooltips\000Top bar counter\000Usage tips\000"
+    "USB controller\000USB Remote\000Use built-in theme\000Use factory gain\000Use factory zero\000"
+    "V/div\000Wake on measurement\000Waveforms\000Wireless Module\000Arbitrary\000Half sine\000"
+    "Positive sine\000Sawtooth\000Sine\000Square\000Triangle\000Short window f/T\000Acquisition\000"
+    "Cursor settings\000Keep both Scope inputs disconnected\000SOFTWARE ZERO\000Square out\000AVG\000"
+    "MAX\000MIN\000AUTO SETUP\000CALIBRATING\000CALIBRATION ERROR\000CAPTURE ERROR\000"
+    "CAPTURE OVERFLOW\000CAPTURE TIMEOUT\000CAPTURE CONFIG ERROR\000ROLL / GAP\000"
+    "WAITING FOR DATA\000FAT: Mounted\000Free: {0} KiB\000Cannot read free space ({0})\000"
+    "Storage full\000Cannot prepare folders ({0})\000FAT mount failed ({0})\000"
+    "External NOR: {0} MiB\000External NOR unavailable\000Bold\000Thin\000Temperature\000"
+    "Theme: Built-in\000Theme: Custom JSON\000Time / div\000{0} total points\000Trace brightness\000"
+    "{0} .. {1} / AUTO SCALE\000{0}  avg {1}\000{0}  avg {1}  OL\000min {0}  max {1}\000no data\000"
+    "No valid samples yet\000no value\000Now\0001 sample / session history\000"
+    "REL reference: controller\000REL reference {0}\000{0} samples / session history\000Any\000"
+    "{0} (max)\000{0} (min)\000Between\000Center trigger\000{0} cnt\000Edge\000Fall\000Falling\000"
+    "High level\000Less than\000Low level\000Lower limit\000More than\000Negative\000Noise reject\000"
+    "Outside\000Polarity\000Positive\000Pretrigger\000Pulse width\000{0} (raw)\000Rise\000Rising\000"
+    "Runt\000Single\000Slope\000Source\000TRIGGER\000Rise/fall time\000Type\000Upper limit\000"
+    "Video\000Any field\000Any line\000Sync on\000Field 1\000Field 2\000Line\000NTSC\000PAL/SECAM\000"
+    "Standard\000Unknown\000Unsaved changes discarded. {0}\000Up {0}\000{0}\000"
+    "Auto ({0} MHz only)\000Enabled ({0} MHz only)\000{0}, off at {1}\000{0}, off on HSI\000"
+    "AC threshold\000Reading color\000DC threshold\000Danger sign at or above a threshold\000"
+    "Voltage warning\000VOLTAGE WARNING\000Both\000DMM\000Scope\000Wave\000"
+    "Waveform {0} needs {1} KiB, {2} KiB free\012Try CSV.gz or RAW.gz.\000"
+    "Waveform {0} needs {1} KiB, {2} KiB free\012Try a shorter record.\000"
+    "Not enough free space for this waveform\000"
+    "Not enough free space for {0}\012Try RAW.gz or a shorter record.\000"
+    "Not enough free space for {0}\012Try a shorter record.\000"
+    "Waveform save failed / no completed capture\000Waveform save failed: storage error\000"
+    "WAVEFORM\000Waveform {0} workspace busy\000Waveform cleanup stopped: {0}/{1} deleted\000"
+    "Waveforms cleared: {0}/{1}\000Deleting waveforms: {0}/{1}\000WAVEFORMS\000"
+    "X-Y needs CH1 and CH2 on\000Applying\000failed: factory calibration unavailable\000"
+    "failed: input not stable / offset too large\000New capture\000"
+    "done; capture restore failed: RUN or restart\000Restoring\000Resume RUN\000Sampling\000"
+    "Settling\000State\000all\000earlier/later\000later/earlier\000ZOOM {0}  Up/Dn zoom  L/R {1}\000";
+constexpr uint16_t Offsets_sk[TextCount * VariantCount] = {
+    1, 1, 1, 13, 13, 13, 23, 23, 23, 35, 35, 35, 45, 45, 45, 55, 55, 55, 88, 88, 88, 109, 109, 109,
+    123, 123, 123, 135, 135, 135, 146, 146, 146, 162, 162, 162, 169, 169, 169, 177, 177, 177, 185, 185, 185, 193, 193, 193,
+    200, 200, 200, 213, 213, 213, 223, 223, 223, 244, 244, 244, 265, 265, 265, 278, 278, 278, 291, 291, 291, 299, 299, 299,
+    311, 311, 311, 338, 338, 338, 346, 346, 346, 354, 354, 354, 376, 376, 376, 381, 381, 381, 391, 391, 391, 405, 405, 405,
+    412, 412, 412, 418, 418, 418, 428, 428, 428, 465, 465, 465, 477, 477, 477, 522, 522, 522, 527, 527, 527, 538, 538, 538,
+    542, 542, 542, 547, 547, 547, 552, 552, 552, 572, 572, 572, 589, 589, 589, 598, 598, 598, 614, 614, 614, 633, 633, 633,
+    653, 653, 653, 662, 662, 662, 675, 675, 675, 699, 699, 699, 709, 709, 709, 723, 723, 723, 737, 737, 737, 760, 760, 760,
+    775, 775, 775, 797, 797, 797, 818, 818, 818, 838, 838, 838, 857, 857, 857, 875, 875, 875, 891, 891, 891, 907, 907, 907,
+    925, 925, 925, 930, 930, 930, 956, 956, 956, 986, 986, 986, 990, 990, 990, 995, 995, 995, 1003, 1003, 1003, 1009, 1009, 1009,
+    1017, 1017, 1017, 1022, 1022, 1022, 1032, 1032, 1032, 1045, 1045, 1045, 1053, 1053, 1053, 1061, 1061, 1061, 1070, 1070, 1084, 1090, 1090, 1090,
+    1097, 1097, 1097, 1106, 1106, 1106, 1116, 1116, 1116, 1125, 1125, 1125, 1137, 1137, 1137, 1145, 1145, 1157, 1166, 1166, 1178, 1187, 1187, 1187,
+    1215, 1215, 1215, 1239, 1239, 1239, 1259, 1259, 1259, 1276, 1276, 1276, 1292, 1292, 1292, 1303, 1303, 1303, 1313, 1313, 1313, 1318, 1318, 1318,
+    1324, 1324, 1324, 1359, 1359, 1359, 1368, 1368, 1368, 1400, 1400, 1400, 1423, 1423, 1423, 1466, 1466, 1466, 1485, 1485, 1485, 1508, 1508, 1508,
+    1513, 1513, 1528, 1536, 1536, 1536, 1551, 1551, 1551, 1560, 1560, 1560, 1565, 1565, 1565, 1577, 1577, 1577, 1585, 1585, 1585, 1595, 1595, 1613,
+    1623, 1623, 1623, 1641, 1641, 1641, 1649, 1649, 1649, 1675, 1675, 1686, 1693, 1693, 1693, 1711, 1711, 1728, 1735, 1735, 1735, 1754, 1754, 1754,
+    1762, 1762, 1762, 1768, 1768, 1768, 1780, 1780, 1780, 1786, 1786, 1786, 1795, 1795, 1795, 1800, 1800, 1800, 1805, 1805, 1805, 1811, 1811, 1811,
+    1824, 1824, 1824, 1829, 1829, 1829, 1853, 1853, 1853, 1891, 1891, 1891, 1905, 1905, 1905, 1913, 1913, 1913, 1954, 1954, 1954, 1998, 1998, 1998,
+    2035, 2035, 2035, 2045, 2045, 2045, 2081, 2081, 2081, 2091, 2091, 2091, 2100, 2100, 2100, 2107, 2107, 2107, 2117, 2117, 2117, 2123, 2123, 2123,
+    2123, 2123, 2123, 2128, 2128, 2128, 2142, 2142, 2142, 2150, 2150, 2150, 2160, 2160, 2173, 2180, 2180, 2180, 2224, 2224, 2224, 2277, 2277, 2277,
+    2337, 2337, 2337, 2366, 2366, 2366, 2400, 2400, 2400, 2443, 2443, 2443, 2483, 2483, 2483, 2517, 2517, 2517, 2539, 2539, 2539, 2570, 2570, 2570,
+    2598, 2598, 2598, 2626, 2626, 2626, 2648, 2648, 2648, 2679, 2679, 2679, 2707, 2707, 2707, 2735, 2735, 2735, 2768, 2768, 2768, 2810, 2810, 2810,
+    2849, 2849, 2849, 2873, 2873, 2873, 2895, 2895, 2895, 2921, 2921, 2921, 2945, 2945, 2945, 2978, 2978, 2978, 3016, 3016, 3016, 1137, 1137, 1137,
+    3028, 3028, 3028, 3035, 3035, 3035, 3044, 3044, 3044, 3052, 3052, 3052, 3059, 3059, 3059, 3066, 3066, 3066, 3073, 3073, 3073, 3082, 3082, 3082,
+    3092, 3092, 3092, 3096, 3096, 3096, 3104, 3104, 3104, 3113, 3113, 3113, 3121, 3121, 3121, 3130, 3130, 3130, 3157, 3157, 3157, 3184, 3184, 3184,
+    3192, 3192, 3192, 3202, 3202, 3202, 3221, 3221, 3221, 3233, 3233, 3233, 3251, 3251, 3251, 3265, 3265, 3265, 3279, 3279, 3279, 3287, 3287, 3287,
+    3309, 3309, 3309, 3315, 3315, 3315, 3321, 3321, 3321, 3327, 3327, 3327, 3327, 3327, 3327, 3332, 3332, 3332, 3338, 3338, 3338, 3342, 3342, 3342,
+    3347, 3347, 3347, 3356, 3356, 3356, 3332, 3332, 3332, 3361, 3361, 3361, 3366, 3366, 3366, 3373, 3373, 3373, 3338, 3338, 3338, 3379, 3379, 3379,
+    3386, 3386, 3386, 3390, 3390, 3390, 3397, 3397, 3397, 3403, 3403, 3403, 3410, 3410, 3410, 3417, 3417, 3417, 3430, 3430, 3430, 3443, 3443, 3443,
+    3455, 3455, 3455, 3472, 3472, 3472, 3480, 3480, 3480, 3489, 3489, 3489, 3502, 3502, 3502, 3510, 3510, 3510, 3521, 3521, 3521, 3533, 3533, 3533,
+    3550, 3550, 3550, 3570, 3570, 3570, 3581, 3581, 3581, 3589, 3589, 3589, 3601, 3601, 3601, 3607, 3607, 3607, 3616, 3616, 3616, 3624, 3624, 3624,
+    3629, 3629, 3629, 3635, 3635, 3635, 3643, 3643, 3643, 3648, 3648, 3648, 3653, 3653, 3653, 3667, 3667, 3667, 3672, 3672, 3672, 3688, 3688, 3688,
+    3694, 3694, 3694, 3703, 3703, 3703, 3711, 3711, 3711, 3720, 3720, 3720, 3724, 3724, 3724, 3734, 3734, 3734, 3744, 3744, 3744, 3759, 3759, 3759,
+    3768, 3768, 3768, 3779, 3779, 3779, 3783, 3783, 3783, 3803, 3803, 3803, 3814, 3814, 3814, 3825, 3825, 3825, 3836, 3836, 3836, 3849, 3849, 3849,
+    3859, 3859, 3859, 3870, 3870, 3870, 3884, 3884, 3884, 3899, 3899, 3899, 3916, 3916, 3916, 3932, 3932, 3932, 3946, 3946, 3946, 3952, 3952, 3952,
+    3967, 3967, 3967, 3975, 3975, 3975, 3993, 3993, 3993, 4017, 4017, 4017, 4045, 4045, 4045, 4062, 4062, 4062, 4080, 4080, 4080, 4098, 4098, 4098,
+    4107, 4107, 4107, 4115, 4115, 4115, 4129, 4129, 4129, 4144, 4144, 4144, 4158, 4158, 4158, 4172, 4172, 4172, 4187, 4187, 4187, 4201, 4201, 4201,
+    4206, 4206, 4206, 4225, 4225, 4225, 4246, 4246, 4246, 4255, 4255, 4255, 4259, 4259, 4259, 4272, 4272, 4272, 4286, 4286, 4286, 4300, 4300, 4300,
+    4310, 4310, 4310, 4321, 4321, 4321, 4325, 4325, 4325, 4336, 4336, 4336, 4354, 4354, 4354, 4359, 4359, 4359, 4364, 4364, 4364, 4369, 4369, 4369,
+    4374, 4374, 4374, 4390, 4390, 4390, 4395, 4395, 4395, 4401, 4401, 4401, 4406, 4406, 4406, 4414, 4414, 4414, 4422, 4422, 4422, 4431, 4431, 4431,
+    4445, 4445, 4445, 4458, 4458, 4458, 4472, 4472, 4472, 4479, 4479, 4479, 4493, 4493, 4493, 4510, 4510, 4510, 4520, 4520, 4520, 4540, 4540, 4540,
+    1795, 1795, 1795, 4560, 4560, 4560, 4570, 4570, 4570, 4582, 4582, 4582, 4589, 4589, 4589, 4599, 4599, 4599, 4617, 4617, 4617, 4625, 4625, 4625,
+    4633, 4633, 4633, 4638, 4638, 4638, 4645, 4645, 4645, 4657, 4657, 4657, 4670, 4670, 4670, 4682, 4682, 4682, 4688, 4688, 4688, 4700, 4700, 4700,
+    4708, 4708, 4708, 4713, 4713, 4713, 4727, 4727, 4727, 4743, 4743, 4743, 4748, 4748, 4748, 4752, 4752, 4752, 4762, 4762, 4762, 4774, 4774, 4774,
+    4783, 4783, 4783, 4813, 4813, 4813, 4840, 4840, 4840, 4871, 4871, 4871, 4897, 4897, 4897, 4925, 4925, 4925, 4948, 4948, 4948, 4964, 4964, 4964,
+    4985, 4985, 4985, 5006, 5006, 5006, 5033, 5033, 5033, 5056, 5056, 5056, 5080, 5080, 5080, 5111, 5111, 5111, 5129, 5129, 5129, 5147, 5147, 5147,
+    5171, 5171, 5171, 5192, 5192, 5192, 5214, 5214, 5214, 5233, 5233, 5233, 5253, 5253, 5253, 5274, 5274, 5274, 5302, 5302, 5302, 5324, 5324, 5324,
+    1022, 1022, 1022, 5346, 5346, 5346, 5353, 5353, 5353, 5360, 5360, 5360, 5376, 5376, 5376, 5382, 5382, 5382, 5390, 5390, 5390, 5398, 5398, 5398,
+    5403, 5403, 5403, 5410, 5410, 5410, 5417, 5417, 5417, 5428, 5428, 5428, 5439, 5439, 5439, 5456, 5456, 5456, 5464, 5464, 5464, 5472, 5472, 5472,
+    5509, 5509, 5509, 5542, 5542, 5542, 5552, 5552, 5552, 5592, 5592, 5592, 5633, 5633, 5633, 5666, 5666, 5666, 5697, 5697, 5697, 5706, 5706, 5706,
+    5729, 5729, 5729, 5766, 5766, 5766, 5778, 5778, 5778, 5789, 5789, 5789, 5804, 5804, 5804, 5818, 5818, 5818, 5843, 5843, 5843, 5853, 5853, 5853,
+    5889, 5889, 5889, 5902, 5902, 5902, 5912, 5912, 5912, 5943, 5943, 5943, 5974, 5974, 5974, 6011, 6011, 6011, 6046, 6046, 6046, 6083, 6083, 6083,
+    6112, 6112, 6112, 6118, 6118, 6118, 6127, 6127, 6127, 6148, 6148, 6148, 6162, 6162, 6162, 6186, 6186, 6186, 6208, 6208, 6208, 6213, 6213, 6213,
+    6223, 6223, 6223, 6232, 6232, 6232, 6241, 6241, 6241, 6249, 6249, 6249, 6258, 6258, 6258, 6268, 6268, 6268, 6273, 6273, 6273, 6285, 6285, 6285,
+    6307, 6307, 6307, 6321, 6321, 6321, 6336, 6336, 6336, 6345, 6345, 6345, 6358, 6358, 6358, 6369, 6369, 6369, 6380, 6380, 6380, 6394, 6394, 6394,
+    6407, 6407, 6407, 6420, 6420, 6420, 6435, 6435, 6435, 6446, 6446, 6446, 6466, 6466, 6466, 6475, 6475, 6475, 6480, 6480, 6480, 6516, 6516, 6516,
+    6535, 6535, 6535, 6545, 6545, 6545, 6557, 6557, 6557, 6570, 6570, 6570, 6580, 6580, 6580, 6590, 6590, 6590, 6609, 6609, 6609, 6662, 6662, 6662,
+    6705, 6705, 6705, 6737, 6737, 6737, 6784, 6784, 6784, 6830, 6830, 6830, 6882, 6882, 6882, 6928, 6928, 6928, 6962, 6962, 6962, 6969, 6969, 6969,
+    6974, 6974, 6974, 4401, 4401, 4401, 6979, 6979, 6979, 3688, 3688, 3688, 6983, 6983, 6983, 6989, 6989, 6989, 6999, 6999, 6999, 7022, 7022, 7022,
+    7033, 7033, 7033, 7046, 7046, 7046, 7058, 7058, 7058, 7081, 7081, 7081, 7091, 7091, 7091, 7112, 7112, 7112, 7121, 7121, 7121, 7133, 7133, 7133,
+    7143, 7143, 7143, 7151, 7151, 7151, 7163, 7163, 7163, 7171, 7171, 7171, 7178, 7178, 7178, 7197, 7197, 7197, 7210, 7210, 7210, 7220, 7220, 7220,
+    7231, 7231, 7231, 7250, 7250, 7250, 7264, 7264, 7264, 7276, 7276, 7276, 7284, 7284, 7284, 162, 162, 162, 7298, 7298, 7298, 7315, 7315, 7315,
+    7320, 7320, 7320, 7333, 7333, 7333, 7348, 7348, 7348, 7357, 7357, 7357, 7366, 7366, 7366, 7376, 7376, 7376, 7380, 7380, 7380, 7386, 7386, 7386,
+    7427, 7427, 7427, 7446, 7446, 7446, 538, 538, 538, 7459, 7459, 7459, 7470, 7470, 7470, 7475, 7475, 7475, 7483, 7483, 7483, 7315, 7315, 7315,
+    7487, 7487, 7487, 7495, 7495, 7495, 7503, 7503, 7503, 1022, 1022, 1022, 7509, 7509, 7509, 7544, 7544, 7544, 7550, 7550, 7550, 7564, 7564, 7564,
+    7574, 7574, 7574, 7591, 7591, 7591, 7603, 7603, 7603, 7614, 7614, 7614, 7625, 7625, 7625, 7636, 7636, 7636, 7642, 7642, 7642, 7655, 7655, 7655,
+    7668, 7668, 7668, 7681, 7681, 7681, 7695, 7695, 7695, 7709, 7709, 7709, 7720, 7720, 7720, 7733, 7733, 7733, 7744, 7744, 7744, 7755, 7755, 7755,
+    7786, 7786, 7786, 7813, 7813, 7813, 7826, 7826, 7826, 7843, 7843, 7843, 7860, 7860, 7860, 7865, 7865, 7865, 7890, 7890, 7890, 7901, 7901, 7901,
+    7938, 7938, 7938, 7975, 7975, 7975, 8016, 8016, 8016, 8047, 8047, 8047, 8083, 8083, 8083, 8111, 8111, 8111, 8136, 8136, 8136, 8143, 8143, 8143,
+    8149, 8149, 8149, 8175, 8175, 8175, 8205, 8205, 8205, 8224, 8224, 8224, 8238, 8238, 8238, 8255, 8255, 8255, 8260, 8260, 8260, 8274, 8274, 8274,
+    8293, 8293, 8293, 8302, 8302, 8302, 8324, 8324, 8324, 8342, 8342, 8342, 8360, 8360, 8360, 8399, 8399, 8399, 8412, 8412, 8412, 8438, 8438, 8438,
+    8459, 8459, 8459, 8480, 8480, 8480, 8485, 8485, 8485, 8498, 8498, 8498, 8514, 8514, 8514, 8533, 8533, 8533, 8546, 8546, 8546, 8567, 8567, 8567,
+    8576, 8576, 8576, 8588, 8588, 8588, 8616, 8616, 8616, 8670, 8670, 8670, 8708, 8708, 8708, 8740, 8740, 8740, 8746, 8746, 8746, 8763, 8763, 8763,
+    8770, 8770, 8770, 8778, 8778, 8778, 8802, 8802, 8802, 8814, 8814, 8814, 8821, 8821, 8821, 8834, 8834, 8834, 8842, 8842, 8842, 8850, 8850, 8850,
+    8866, 8866, 8866, 8874, 8874, 8874, 8888, 8888, 8888, 8902, 8902, 8902, 8934, 8934, 8934, 8948, 8948, 8948, 8988, 8988, 8988, 9023, 9023, 9023,
+    9056, 9056, 9056, 9093, 9093, 9093, 9130, 9130, 9130, 9171, 9171, 9171, 9177, 9177, 9177, 9185, 9185, 9185, 9196, 9196, 9196, 9209, 9209, 9209,
+    9241, 9241, 9241, 9275, 9275, 9275, 9304, 9304, 9304, 9339, 9339, 9339, 9355, 9355, 9355, 9360, 9360, 9360, 9367, 9367, 9367, 9379, 9379, 9379,
+    9391, 9391, 9391, 9396, 9396, 9396, 9411, 9411, 9411, 9417, 9417, 9417, 9429, 9429, 9429, 9448, 9448, 9448, 9468, 9468, 9468, 9488, 9488, 9488,
+    9516, 9516, 9516, 9546, 9546, 9546, 9592, 9592, 9592, 9633, 9633, 9633, 9673, 9673, 9673, 9713, 9713, 9713, 9751, 9751, 9751, 9765, 9765, 9765,
+    9807, 9807, 9807, 9814, 9814, 9814, 9822, 9822, 9822, 9827, 9827, 9827, 9836, 9836, 9836, 9842, 9842, 9842, 9858, 9858, 9858, 6475, 6475, 6475,
+    9865, 9865, 9865, 9874, 9874, 9874, 9889, 9889, 9889, 9897, 9897, 9897, 9905, 9905, 9905, 9912, 9912, 9912, 9924, 9924, 9924, 9937, 9937, 9937,
+    8480, 8480, 8480, 5376, 5376, 5376, 9944, 9944, 9944, 9951, 9951, 9951, 9970, 9970, 9970, 10002, 10002, 10002, 10012, 10012, 10012, 10017, 10017, 10017,
+    10021, 10021, 10021, 10053, 10053, 10053, 10089, 10089, 10089, 10096, 10096, 10096, 10104, 10104, 10104, 10113, 10113, 10113, 10122, 10122, 10122, 10128, 10128, 10128,
+    10135, 10135, 10135, 10147, 10147, 10147, 10153, 10153, 10153, 10162, 10162, 10162, 10175, 10175, 10175, 10184, 10184, 10184, 10190, 10190, 10190, 10201, 10201, 10201,
+    10201, 10201, 10201, 10210, 10210, 10210, 10257, 10257, 10257, 10292, 10292, 10292, 10337, 10337, 10337, 10345, 10345, 10345, 10353, 10353, 10353, 10370, 10370, 10370,
+    10385, 10385, 10385, 10400, 10400, 10400, 10411, 10411, 10411, 10425, 10425, 10425, 10438, 10438, 10438, 10456, 10456, 10456, 10479, 10479, 10479, 10490, 10490, 10490,
+    10503, 10503, 10503, 10510, 10510, 10510, 10541, 10541, 10541, 10549, 10549, 10549, 10568, 10568, 10568, 10579, 10579, 10579, 10591, 10591, 10591, 10632, 10632, 10632,
+    10675, 10675, 10675, 10704, 10704, 10704, 10712, 10712, 10712, 10726, 10726, 10726, 10769, 10769, 10769, 10791, 10791, 10791, 10805, 10805, 10805, 10820, 10820, 10820,
+    10834, 10834, 10834, 10849, 10849, 10849, 10871, 10871, 10871, 10881, 10881, 10881, 10901, 10901, 10901, 10912, 10912, 10912, 10948, 10948, 10948, 10984, 10984, 10984,
+    11016, 11016, 11016, 11035, 11035, 11035, 11063, 11063, 11063, 11076, 11076, 11076, 11088, 11088, 11088, 11118, 11118, 11118, 11154, 11154, 11154, 11169, 11169, 11169,
+    11176, 11176, 11176, 11201, 11201, 11201, 11221, 11221, 11221, 7470, 7470, 7470, 1022, 1022, 1022, 11247, 11247, 11247, 11255, 11255, 11255, 11260, 11260, 11260,
+    11268, 11268, 11268, 11281, 11281, 11281, 11294, 11294, 11294, 11301, 11301, 11301, 11323, 11323, 11323, 11327, 11327, 11327, 11345, 11345, 11345, 11357, 11357, 11357,
+    11370, 11370, 11370, 11383, 11383, 11383, 11388, 11397, 11397, 11402, 11435, 11463, 11483, 11530, 11530, 11563, 11563, 11563, 11568, 11580, 11580, 11584, 11584, 11584,
+    11589, 11589, 11589, 11596, 11596, 11596, 11606, 11606, 11606, 11621, 11621, 11621, 11633, 11633, 11633, 11645, 11645, 11645, 11657, 11657, 11657, 11669, 11669, 11669,
+    11677, 11677, 11677, 11693, 11693, 11693, 11698, 11698, 11698, 11714, 11714, 11714, 11726, 11726, 11726, 11735, 11735, 11735, 11744, 11744, 11744, 11752, 11752, 11752,
+    11762, 11762, 11762, 11768, 11768, 11768, 11786, 11786, 11786, 11795, 11795, 11795, 11815, 11815, 11815, 11827, 11827, 11827, 11844, 11844, 11844, 11858, 11858, 11858,
+    11870, 11870, 11870, 11876, 11876, 11876, 11887, 11887, 11887, 11898, 11898, 11898, 11916, 11916, 11916, 11922, 11922, 11922, 11930, 11930, 11930, 11963, 11963, 11963,
+    12001, 12001, 12001, 12039, 12039, 12039, 12053, 12053, 12053, 12058, 12058, 12058, 12067, 12067, 12067, 12111, 12111, 12111, 12135, 12135, 12135, 12139, 12139, 12139,
+    12171, 12171, 12171, 12209, 12209, 12209, 12241, 12241, 12241, 12256, 12256, 12256, 12287, 12287, 12287, 12318, 12318, 12318, 12334, 12334, 12334, 12368, 12368, 12368,
+    12382, 12382, 12382, 12402, 12402, 12402, 12429, 12429, 12429, 12456, 12456, 12456, 12500, 12500, 12500, 12540, 12540, 12540, 12578, 12578, 12578, 12621, 12621, 12621,
+    12626, 12626, 12626, 12653, 12653, 12653, 12672, 12672, 12672, 12699, 12699, 12699, 12727, 12727, 12727, 12738, 12738, 12738, 12765, 12765, 12765, 12814, 12814, 12814,
+    12847, 12847, 12847, 12875, 12875, 12875, 12908, 12908, 12908, 12954, 12954, 12954, 12988, 12988, 12988, 13021, 13021, 13021, 13052, 13052, 13052, 13099, 13099, 13099,
+    13119, 13119, 13119, 13165, 13165, 13165, 13196, 13196, 13196, 13226, 13226, 13226, 13280, 13280, 13280, 13326, 13326, 13326, 13351, 13351, 13351, 13387, 13387, 13387,
+    13428, 13428, 13428, 13466, 13466, 13466, 13508, 13508, 13508, 13541, 13541, 13541, 2337, 2337, 2337, 13575, 13575, 13575, 13594, 13594, 13594, 13620, 13620, 13620,
+    13656, 13656, 13656, 13682, 13682, 13682, 13711, 13711, 13711, 13740, 13740, 13740, 13759, 13759, 13759, 13792, 13792, 13792, 13819, 13819, 13819, 13849, 13849, 13849,
+    13885, 13885, 13885, 13907, 13907, 13907, 13928, 13928, 13928, 13957, 13957, 13957, 13974, 13974, 13974, 13992, 13992, 13992, 14012, 14012, 14012, 14037, 14037, 14037,
+    14070, 14070, 14070, 14100, 14100, 14100, 14125, 14125, 14125, 14151, 14151, 14151, 14182, 14182, 14182, 14205, 14205, 14205, 14233, 14233, 14233, 14280, 14280, 14280,
+    14313, 14313, 14313, 14338, 14338, 14338, 14366, 14366, 14366, 14392, 14392, 14392, 14430, 14430, 14430, 14455, 14455, 14455, 14480, 14480, 14480, 14507, 14507, 14507,
+    14529, 14529, 14529, 14564, 14564, 14564, 14577, 14577, 14577, 14616, 14616, 14616, 14641, 14641, 14641, 14673, 14673, 14673, 14696, 14696, 14696, 14719, 14719, 14719,
+    14746, 14746, 14746, 14778, 14778, 14778, 14811, 14811, 14811, 14830, 14830, 14830, 14847, 14847, 14847, 14884, 14884, 14884, 14927, 14927, 14927, 14966, 14966, 14966,
+    14983, 14983, 14983, 15017, 15017, 15017, 15062, 15062, 15062, 15092, 15092, 15092, 15112, 15112, 15112, 15147, 15147, 15147, 15172, 15172, 15172, 15186, 15186, 15186,
+    15222, 15222, 15222, 15258, 15258, 15258, 15296, 15296, 15296, 15315, 15315, 15315, 15346, 15346, 15346, 15353, 15353, 15353, 15376, 15376, 15376, 15397, 15397, 15397,
+    15419, 15419, 15419, 15443, 15443, 15443, 15468, 15468, 15468, 15487, 15487, 15487, 15508, 15508, 15508, 15530, 15530, 15530, 15611, 15611, 15611, 15642, 15642, 15642,
+    15682, 15682, 15682, 15748, 15748, 15748, 15829, 15829, 15829, 15909, 15909, 15909, 16004, 16004, 16004, 16080, 16080, 16080, 16112, 16112, 16112, 16140, 16140, 16140,
+    16158, 16158, 16158, 16183, 16183, 16183, 16223, 16223, 16223, 16258, 16258, 16258, 16288, 16288, 16288, 16322, 16322, 16322, 16333, 16333, 16333, 16372, 16372, 16372,
+    16415, 16415, 16415, 16443, 16443, 16443, 16448, 16448, 16448, 16484, 16484, 16484, 16513, 16513, 16513, 16545, 16545, 16545, 16617, 16617, 16617, 16654, 16654, 16654,
+    16702, 16702, 16702, 16734, 16734, 16734, 16771, 16771, 16771, 16795, 16795, 16795, 16812, 16812, 16812, 16843, 16843, 16843, 16870, 16870, 16870, 16914, 16914, 16914,
+    16949, 16949, 16949, 16973, 16973, 16973, 17002, 17002, 17002, 17029, 17029, 17029, 17048, 17048, 17048, 17052, 17052, 17052, 4390, 4390, 4390, 17084, 17084, 17084,
+    17120, 17120, 17120, 17151, 17151, 17151, 17188, 17188, 17188, 17229, 17229, 17229, 17250, 17250, 17250, 17286, 17286, 17286, 17337, 17337, 17337, 17379, 17379, 17379,
+    17426, 17426, 17426, 17464, 17464, 17464, 17481, 17481, 17481, 17528, 17528, 17528, 17554, 17554, 17554, 17566, 17566, 17566, 17592, 17592, 17592, 17631, 17631, 17631,
+    17678, 17678, 17678, 17710, 17710, 17710, 17740, 17740, 17740, 17760, 17760, 17760, 17780, 17780, 17780, 17807, 17807, 17807, 17826, 17826, 17826, 17836, 17836, 17836,
+    17854, 17854, 17854, 17883, 17883, 17883, 17901, 17901, 17901, 17940, 17940, 17940, 17943, 17943, 17943, 17971, 17971, 17971, 17987, 17987, 17987, 18020, 18020, 18020,
+    18057, 18057, 18057, 18072, 18072, 18072, 18096, 18096, 18096, 18121, 18121, 18121, 18145, 18145, 18145, 18168, 18168, 18168, 18173, 18173, 18173, 18237, 18237, 18237,
+    18242, 18242, 18242, 18247, 18247, 18247, 18264, 18264, 18264, 18291, 18291, 18291, 18328, 18328, 18328, 18333, 18333, 18333, 18346, 18346, 18346, 18372, 18372, 18372,
+    18385, 18385, 18385, 18410, 18410, 18410, 18441, 18441, 18441, 18477, 18477, 18477, 18490, 18490, 18490, 18523, 18523, 18523, 18564, 18564, 18564, 18605, 18605, 18605,
+    18630, 18630, 18630, 18653, 18653, 18653, 18666, 18666, 18666, 18682, 18682, 18682, 18695, 18695, 18695, 18712, 18712, 18712, 18737, 18737, 18737, 18755, 18755, 18755,
+    18790, 18790, 18790, 18827, 18827, 18827, 18856, 18856, 18856, 18874, 18874, 18874, 18892, 18892, 18892, 18903, 18903, 18903, 18938, 18938, 18938, 18959, 18959, 18959,
+    18972, 18972, 18972, 18991, 18991, 18991, 19003, 19003, 19003, 19045, 19045, 19045, 19082, 19082, 19082, 19131, 19131, 19131, 19170, 19170, 19170, 19206, 19206, 19206,
+    19245, 19245, 19245, 19285, 19285, 19285, 19333, 19333, 19333, 19377, 19377, 19377, 3624, 3624, 3624, 19403, 19403, 19403, 19436, 19436, 19436, 19440, 19440, 19440,
+    19460, 19460, 19460, 19484, 19484, 19484, 19516, 19516, 19516, 19537, 19537, 19537, 19570, 19570, 19570, 19579, 19579, 19579, 19598, 19598, 19598, 19650, 19650, 19650,
+    19688, 19688, 19688, 19722, 19722, 19722, 19760, 19760, 19760, 19794, 19794, 19794, 19832, 19832, 19832, 19866, 19866, 19866, 19898, 19898, 19898, 19930, 19930, 19930,
+    19960, 19960, 19960, 20019, 20019, 20019, 20075, 20075, 20075, 20134, 20134, 20134, 20195, 20195, 20195, 20215, 20215, 20215, 20233, 20233, 20233, 20237, 20237, 20237,
+    20261, 20261, 20261, 20278, 20278, 20278, 20316, 20316, 20316, 20360, 20360, 20360, 20402, 20402, 20402, 20415, 20415, 20415, 20434, 20434, 20434, 20471, 20471, 20471,
+    20498, 20498, 20498, 20531, 20531, 20531, 20558, 20558, 20558, 20576, 20576, 20576, 20595, 20595, 20595, 20606, 20606, 20606, 20618, 20618, 20618, 20647, 20647, 20647,
+    20668, 20668, 20668, 20695, 20695, 20695, 20725, 20725, 20725, 20767, 20767, 20767, 20805, 20805, 20805, 20828, 20828, 20828, 20872, 20872, 20872, 20898, 20898, 20898,
+    20924, 20924, 20924, 20948, 20948, 20948, 20965, 20965, 20965, 20997, 20997, 20997, 21016, 21016, 21016, 21049, 21049, 21049, 21070, 21070, 21070, 21095, 21095, 21095,
+    21120, 21120, 21120, 21154, 21154, 21154, 21185, 21185, 21185, 21222, 21222, 21222, 21255, 21255, 21255, 21292, 21292, 21292, 21298, 21298, 21298, 21336, 21336, 21336,
+    2123, 2123, 2123, 21366, 21366, 21366, 21387, 21387, 21387, 21406, 21406, 21406, 21432, 21432, 21432, 21469, 21469, 21469, 21506, 21506, 21506, 21528, 21528, 21528,
+    21567, 21567, 21567, 21602, 21602, 21602, 21634, 21634, 21634, 21656, 21656, 21656, 21662, 21662, 21662, 21668, 21668, 21668, 21706, 21706, 21706, 21719, 21719, 21719,
+    21756, 21756, 21756, 21796, 21796, 21796, 21830, 21830, 21830, 21872, 21872, 21872, 21923, 21923, 21923, 21944, 21944, 21944, 21966, 21966, 21966, 21983, 21983, 21983,
+    22026, 22026, 22026, 22066, 22066, 22066, 22098, 22098, 22098, 22103, 22103, 22103, 22130, 22130, 22130, 22157, 22157, 22157, 22186, 22186, 22186, 22214, 22214, 22214,
+    22238, 22238, 22238, 22274, 22274, 22274, 22302, 22302, 22302, 22322, 22322, 22322, 22345, 22345, 22345, 22364, 22364, 22364, 22394, 22394, 22394, 22409, 22409, 22409,
+    22435, 22435, 22435, 22473, 22473, 22473, 22491, 22491, 22491, 22509, 22509, 22509, 4708, 4708, 4708, 22526, 22526, 22526, 22562, 22562, 22562, 1061, 1061, 1061,
+    22583, 22583, 22583, 22600, 22600, 22600, 22615, 22615, 22615, 22630, 22630, 22630, 22646, 22646, 22646, 22685, 22685, 22685, 22716, 22716, 22716, 22752, 22752, 22752,
+    22793, 22793, 22793, 4743, 4743, 4743, 22827, 22827, 22827, 22857, 22857, 22857, 22881, 22881, 22881, 22900, 22900, 22900, 22909, 22909, 22909, 22930, 22930, 22930,
+    22938, 22938, 22938, 22946, 22946, 22946, 4401, 4401, 4401, 22961, 22961, 22961, 22975, 22975, 22975, 22988, 22988, 22988, 22992, 22992, 22992, 5542, 5542, 5542,
+    22995, 22995, 22995, 23002, 23002, 23002, 23029, 23029, 23029, 23035, 23035, 23035, 23045, 23045, 23045, 23049, 23049, 23049, 23052, 23052, 23052, 23058, 23058, 23058,
+    23069, 23069, 23069, 23076, 23076, 23076, 23084, 23084, 23084, 23096, 23096, 23096, 23101, 23101, 23101, 23119, 23119, 23119, 23126, 23126, 23126, 23138, 23138, 23138,
+    23144, 23144, 23144, 23162, 23162, 23162, 23178, 23178, 23178, 23187, 23187, 23187, 23195, 23195, 23195, 3315, 3315, 3315, 23204, 23204, 23204, 3373, 3373, 3373,
+    23209, 23209, 23209, 23219, 23219, 23219, 23233, 23233, 23233, 23244, 23267, 23267, 23283, 23283, 23283, 23292, 23292, 23292, 23311, 23311, 23311, 23349, 23349, 23349,
+    23356, 23356, 23356, 23363, 23363, 23363, 23378, 23378, 23378, 23397, 23397, 23397, 23414, 23414, 23414, 23437, 23437, 23437, 23452, 23452, 23452, 23458, 23458, 23458,
+    23463, 23463, 23463, 23470, 23470, 23470, 23478, 23478, 23478, 23484, 23484, 23484, 23491, 23491, 23491, 23497, 23511, 23511, 23515, 23530, 23530, 23538, 23554, 23554,
+    23560, 23560, 23560, 23568, 23568, 23568, 23575, 23575, 23575, 23585, 23585, 23585, 23602, 23602, 23602, 23615, 23615, 23615, 23634, 23634, 23634, 23639, 23639, 23639,
+    23643, 23643, 23643, 23646, 23646, 23646, 23654, 23654, 23654, 23664, 23664, 23664, 23675, 23675, 23675, 23687, 23687, 23687, 23698, 23698, 23698, 23712, 23712, 23712,
+    23723, 23723, 23723, 23733, 23733, 23733, 23737, 23737, 23737, 23741, 23741, 23741, 23750, 23750, 23750, 23761, 23761, 23761, 23775, 23775, 23775, 23785, 23785, 23785,
+    23790, 23790, 23790, 23800, 23800, 23800, 23810, 23810, 23810, 23817, 23817, 23817, 23824, 23824, 23824, 23836, 23836, 23836, 23850, 23850, 23850, 23859, 23859, 23859,
+    23873, 23873, 23873, 23883, 23883, 23883, 23898, 23898, 23898, 23908, 23908, 23908, 23919, 23919, 23919, 23928, 23928, 23928, 22098, 22098, 22098, 23933, 23933, 23933,
+    23941, 23941, 23941, 23972, 23972, 23972, 23985, 23985, 23985, 24001, 24001, 24001, 24022, 24022, 24022, 24042, 24042, 24042, 24054, 24054, 24054, 24064, 24064, 24064,
+    24076, 24076, 24076, 24084, 24084, 24084, 24093, 24093, 24093, 24106, 24106, 24106, 24125, 24125, 24125, 24149, 24149, 24149, 24178, 24178, 24178, 24203, 24203, 24203,
+    24215, 24215, 24215, 24221, 24221, 24221, 24245, 24245, 24245, 24269, 24269, 24269, 1137, 1137, 1137, 24281, 24281, 24281, 24295, 24295, 24295, 24308, 24308, 24308,
+    24322, 24322, 24322, 24341, 24341, 24341, 10162, 10162, 10162, 24355, 24355, 24355, 24370, 24370, 24370, 24383, 24383, 24383, 24389, 24389, 24389, 24408, 24408, 24408,
+    24427, 24427, 24427, 24445, 24445, 24445, 24456, 24456, 24456, 24465, 24465, 24465, 24486, 24486, 24486, 24501, 24501, 24501, 24519, 24519, 24519, 24527, 24527, 24527,
+    24540, 24540, 24540, 24555, 24555, 24555, 3184, 3184, 3184, 24566, 24566, 24566, 24584, 24584, 24584, 24600, 24600, 24600, 24616, 24616, 24616, 24628, 24628, 24628,
+    24644, 24644, 24644, 185, 185, 185, 24651, 24651, 24651, 24674, 24674, 24674, 24688, 24688, 24688, 24696, 24696, 24696, 24704, 24704, 24704, 24717, 24717, 24717,
+    1560, 1560, 1560, 24729, 24729, 24729, 24743, 24743, 24743, 24764, 24764, 24764, 24781, 24781, 24781, 24797, 24797, 24797, 24817, 24817, 24817, 24832, 24832, 24832,
+    24841, 24841, 24841, 24856, 24856, 24856, 24881, 24881, 24881, 24899, 24899, 24899, 24917, 24917, 24917, 24927, 24927, 24927, 24936, 24936, 24936, 24954, 24954, 24954,
+    24977, 24977, 24977, 24984, 24984, 24984, 24998, 24998, 24998, 25005, 25005, 25005, 25019, 25019, 25019, 25028, 25028, 25028, 3629, 3629, 3629, 25040, 25040, 25040,
+    23452, 23452, 23452, 25055, 25055, 25055, 25064, 25064, 25064, 25084, 25084, 25084, 25098, 25098, 25098, 25119, 25119, 25119, 25136, 25136, 25136, 25151, 25151, 25151,
+    25175, 25175, 25175, 25196, 25196, 25196, 25214, 25214, 25214, 25231, 25231, 25231, 25246, 25246, 25246, 25263, 25263, 25263, 25272, 25272, 25272, 25277, 25277, 25277,
+    25283, 25283, 25283, 25294, 25294, 25294, 25312, 25312, 25312, 25328, 25328, 25328, 25340, 25340, 25340, 25354, 25354, 25354, 25372, 25372, 25372, 25380, 25380, 25380,
+    25393, 25393, 25393, 25402, 25402, 25402, 25418, 25418, 25418, 25429, 25429, 25429, 25444, 25444, 25444, 25455, 25455, 25455, 25474, 25474, 25474, 25491, 25491, 25491,
+    25508, 25508, 25508, 25514, 25514, 25514, 25534, 25534, 25534, 25544, 25544, 25544, 25560, 25560, 25560, 25570, 25570, 25570, 25580, 25580, 25580, 25594, 25594, 25594,
+    25603, 25603, 25603, 25608, 25608, 25608, 25615, 25615, 25615, 25624, 25624, 25624, 25641, 25641, 25641, 25653, 25653, 25653, 1032, 1032, 1032, 25669, 25669, 25669,
+    25705, 25705, 25705, 25719, 25719, 25719, 25730, 25730, 25730, 25734, 25734, 25734, 25738, 25738, 25738, 25742, 25742, 25742, 25753, 25753, 25753, 25765, 25765, 25765,
+    25783, 25783, 25783, 25797, 25797, 25797, 25814, 25814, 25814, 25830, 25830, 25830, 25851, 25851, 25851, 25862, 25862, 25862, 25879, 25879, 25879, 25892, 25892, 25892,
+    25906, 25906, 25906, 25935, 25935, 25935, 25948, 25948, 25948, 25977, 25977, 25977, 26000, 26000, 26000, 26022, 26022, 26022, 26047, 26047, 26047, 26052, 26052, 26052,
+    26057, 26057, 26057, 26069, 26069, 26069, 26085, 26085, 26085, 26104, 26104, 26104, 26115, 26115, 26115, 26132, 26132, 26132, 26149, 26149, 26149, 26173, 26173, 26173,
+    26186, 26186, 26186, 26203, 26203, 26203, 26220, 26220, 26220, 26228, 26228, 26228, 26249, 26249, 26249, 26258, 26258, 26258, 26262, 26262, 26262, 26289, 26289, 26289,
+    26315, 26315, 26315, 26333, 26333, 26333, 26363, 26363, 26363, 26367, 26367, 26367, 26377, 26377, 26377, 26387, 26387, 26387, 26395, 26395, 26395, 26410, 26410, 26410,
+    26418, 26418, 26418, 26423, 26423, 26423, 26428, 26428, 26428, 26436, 26436, 26436, 26447, 26447, 26447, 26457, 26457, 26457, 26467, 26467, 26467, 26479, 26479, 26479,
+    26489, 26489, 26489, 26498, 26498, 26498, 23484, 23484, 23484, 26511, 26511, 26511, 26519, 26519, 26519, 26528, 26528, 26528, 26537, 26537, 26537, 26548, 26548, 26548,
+    26560, 26560, 26560, 26570, 26570, 26570, 26575, 26575, 26575, 26582, 26582, 26582, 26587, 26587, 26587, 26594, 26594, 26594, 26600, 26600, 26600, 5398, 5398, 5398,
+    26607, 26607, 26607, 26615, 26615, 26615, 26630, 26630, 26630, 26635, 26635, 26635, 26647, 26647, 26647, 26653, 26653, 26653, 26663, 26663, 26663, 26672, 26672, 26672,
+    26680, 26680, 26680, 26688, 26688, 26688, 26696, 26696, 26696, 26701, 26701, 26701, 26706, 26706, 26706, 26716, 26716, 26716, 26725, 26725, 26725, 26733, 26733, 26733,
+    26764, 26764, 26771, 26775, 26775, 26775, 26795, 26795, 26795, 26818, 26818, 26818, 26834, 26834, 26834, 26850, 26850, 26850, 26863, 26863, 26863, 26877, 26877, 26877,
+    26890, 26890, 26890, 26926, 26926, 26926, 26942, 26942, 26942, 26958, 26958, 26958, 26963, 26963, 26963, 26967, 26967, 26967, 26973, 26973, 26973, 26978, 26978, 26978,
+    27041, 27041, 27041, 27104, 27104, 27104, 27144, 27144, 27144, 27206, 27206, 27206, 27258, 27258, 27258, 27302, 27302, 27302, 27338, 27338, 27338, 27347, 27347, 27347,
+    27375, 27375, 27375, 27417, 27417, 27417, 27444, 27444, 27444, 27472, 27472, 27472, 27482, 27482, 27482, 27507, 27507, 27507, 27516, 27516, 27516, 27556, 27556, 27556,
+    27600, 27600, 27600, 27612, 27612, 27612, 27657, 27657, 27657, 27667, 27667, 27667, 27678, 27678, 27678, 27687, 27687, 27687, 27696, 27696, 27696, 27702, 27702, 27702,
+    27706, 27706, 27706, 27720, 27720, 27720, 27734, 27734, 27734,
+};
 #if defined(OPENOSC_I18N_PSEUDO)
 // Pseudo-localization: 68887 bytes of text.
 constexpr char Text_en_XA[] =
@@ -9155,6 +9738,7 @@ const Catalog Catalogs[] = {
     {"es", "Espa\303\261ol", Text_es, sizeof Text_es, Offsets_es, sizeof Offsets_es[0]},
     {"uk", "\320\243\320\272\321\200\320\260\321\227\320\275\321\201\321\214\320\272\320\260", Text_uk, sizeof Text_uk, Offsets_uk, sizeof Offsets_uk[0]},
     {"fr", "Fran\303\247ais", Text_fr, sizeof Text_fr, Offsets_fr, sizeof Offsets_fr[0]},
+    {"sk", "Sloven\304\215ina", Text_sk, sizeof Text_sk, Offsets_sk, sizeof Offsets_sk[0]},
 #if defined(OPENOSC_I18N_PSEUDO)
     {"en-XA", "Pseudo", Text_en_XA, sizeof Text_en_XA, Offsets_en_XA, sizeof Offsets_en_XA[0]},
 #endif
