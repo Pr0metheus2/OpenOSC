@@ -13,7 +13,11 @@
         "field": "Pole",
         "mode": "Režim",
         "ready": "Pripravené",
-        "remote": "Diaľkové ovládanie",
+        "remote": {
+	       "full": "Diaľkové ovládanie",
+           "short": "Diaľkové"
+        },
+
         "locked": "Zamknuté",
         "temperature": "Teplota",
         "no_data": "ŽIADNE DÁTA",
@@ -72,11 +76,7 @@
         "channel_off": "CH{channel} Vyp",
         "trend_no_samples": "Zatiaľ žiadne platné vzorky",
         "trend_auto_scale": {
-            "full": "{low} .. {high} / AUTO ROZSAH",
-            "args": [
-                "low",
-                "high"
-            ]
+            "full": "{low} .. {high} / AUTO ROZSAH"
         },
         "trend_relative_reference": "REL referencia {value}",
         "trend_relative_controller": "REL referencia: radič",
@@ -85,18 +85,10 @@
         "trend_no_value": "žiadna hodnota",
         "trend_no_data": "žiadne údaje",
         "trend_average_at": {
-            "full": "{time}  prm {value}",
-            "args": [
-                "time",
-                "value"
-            ]
+            "full": "{time}  prm {value}"
         },
         "trend_minimum_maximum": {
-            "full": "min {low}  max {high}",
-            "args": [
-                "low",
-                "high"
-            ]
+            "full": "min {low}  max {high}"
         },
         "session_log_title": "ZÁZNAM O RELÁCII",
         "log_start": "Začať reláciu",
@@ -117,23 +109,13 @@
         "log_up_to_kilobytes": "Až {size} KB",
         "log_too_long": "Príliš dlhé: max {rows} riadkov",
         "log_rows_kilobytes": {
-            "full": "{rows} riadkov, {size} KB",
-            "args": [
-                "rows",
-                "size"
-            ]
+            "full": "{rows} riadkov, {size} KB"
         },
         "log_unfinished": "nedokončené",
         "log_records": "{count} rec",
         "log_bad_records": "{count} zlé",
         "log_summary": {
-            "full": "{mode} {setting}  {function}  {span}",
-            "args": [
-                "mode",
-                "setting",
-                "function",
-                "span"
-            ]
+            "full": "{mode} {setting}  {function}  {span}"
         },
         "log_end_none": "ukončený",
         "log_end_manual": "manuálny",
@@ -259,10 +241,10 @@
         "wake_scope": "Osciloskop",
         "wake_both": "Oboje",
         "battery_icon": "Ikona",
-        "battery_volts": "Volty",
+        "battery_volts": "Napätie (V)",
         "battery_percent": "Percentá",
         "counter_fps": "FPS",
-        "counter_sample_rate": "Vzorkovacia frekvencia",
+        "counter_sample_rate": "Vzork.frekvencia",
         "pan_move_waveform": "Posun priebehu",
         "pan_move_view": "Posun pohľadu",
         "reading_large": "Veľké",
@@ -270,19 +252,15 @@
         "left_key_step": "Krok",
         "run_profile_option": {
             "full": "CPU {cpu} MHz  ADC {adc}",
-            "note": "ADC: maximálna rýchlosť vzorkovania v MS/s",
-            "args": [
-                "cpu",
-                "adc"
-            ]
+            "note": "ADC: maximálna rýchlosť vzorkovania v MS/s"
         },
         "total_points": "{points} bodov celkom",
         "restore_last": "Obnoviť posledné",
         "interleave_auto_factory": "Auto: výrobné pravidlá",
         "interleave_auto_ch1": "Auto: CH1, 10/25 ns",
         "interleave_on_alone": "Zap: iba CH1",
-        "auto_key_quick": "Rýchle: ťuknutie na Setup",
-        "auto_key_classic": "Klasické: podržanie Setup",
+        "auto_key_quick": "Rýchla: ťuknutie na Setup",
+        "auto_key_classic": "Klasická: podržanie Setup",
         "reset_home_view": "Predvolené zobrazenie",
         "reset_zoom_pan": "Obnoviť priblíženie a posun",
         "shortcut_cursor_settings": "Nastavenia kurzora",
@@ -290,29 +268,24 @@
         "shortcut_acquisition": "Zber dát",
         "usb_auto_only": "Auto (iba {mhz} MHz)",
         "usb_enabled_only": "Povolené (iba {mhz} MHz)",
-        "disabled": "Zakázané",
-        "enabled": "Povolené",
-        "auto": "Auto",
+        "disabled": "Zakázaný",
+        "enabled": "Povolený",
+        "auto": {
+            "full": "Automatický",
+            "note": "Autom."
+        },
         "always_on": "Vždy zapnuté",
         "run_profile_hsi_saved": "HSI (uložené {saved})",
         "run_profile_saved": {
-            "full": "{mhz} MHz (uložené {saved})",
-            "args": [
-                "mhz",
-                "saved"
-            ]
+            "full": "{mhz} MHz (uložené {saved})"
         },
         "minutes_old": "{minutes} min (staré)",
-        "restore_last_state": "Obnoviť posledné ({state})",
+        "restore_last_state": "Posledný stav ({state})",
         "output_on": "ZAP",
         "output_off": "VYP",
         "interleave_active": "{mode}, aktívne",
         "interleave_waits": {
-            "full": "{mode}, čaká: {reason}",
-            "args": [
-                "mode",
-                "reason"
-            ]
+            "full": "{mode}, čaká: {reason}"
         },
         "interleave_wait_ch2": "CH2 zap",
         "interleave_wait_roll": "Posuv",
@@ -323,11 +296,7 @@
         "not_measured": "Nenamerané",
         "adc_codes": "{value} kódov",
         "usb_off_at": {
-            "full": "{mode}, vypnuté pri {mhz}",
-            "args": [
-                "mode",
-                "mhz"
-            ]
+            "full": "{mode}, vypnuté pri {mhz}"
         },
         "usb_off_on_hsi": "{mode}, vypnuté pri HSI",
         "theme_built_in": "Motív: Vstavaný",
@@ -360,31 +329,18 @@
         "memory_heap_detail": {
             "full": "Špička {peak}, najväčší voľný blok {block}",
             "short": "Špička {peak}, najväčší blok {block}",
-            "compact": "Špička {peak}, blok {block}",
-            "args": [
-                "peak",
-                "block"
-            ]
+            "compact": "Špička {peak}, blok {block}"
         },
         "memory_note": {
             "full": "{stack} voľných je miesto pre zásobník; dynamická pamäť GUI je v {heap}",
-            "short": "{stack} voľných: zásobník; dynam.pamäť GUI v {heap}",
-            "args": [
-                "stack",
-                "heap"
-            ]
+            "short": "{stack} voľných: zásobník; dynam.pamäť GUI v {heap}"
         },
         "gain_probe_ratio": {
-            "full": "{numerator}:{denominator} (vstup CH{channel})",
-            "args": [
-                "numerator",
-                "denominator",
-                "channel"
-            ]
+            "full": "{numerator}:{denominator} (vstup CH{channel})"
         },
         "gain_no_factory_scale": "Bez výrobnej mierky",
         "gain_none": "žiadny",
-        "factory": "Výrobná",
+        "factory": "Výrobné",
         "uptime": {
             "full": "Zapnuté {time}",
             "compact": "{time}"
@@ -393,11 +349,7 @@
         "gain_span_codes_under": "{codes} kódov (pod 40)",
         "gain_span_codes_over": "{codes} kódov (nad 110)",
         "trend_average_at_overload": {
-            "full": "{time}  priem. {value}  OL",
-            "args": [
-                "time",
-                "value"
-            ]
+            "full": "{time}  priem. {value}  OL"
         },
         "msg_low_battery_power_off_in_20_seconds": "Nízky stav batérie: vypnutie za 20 sekúnd",
         "msg_idle_power_off_in_20_seconds": "Vypnutie v režime nečinnosti za 20 sekúnd",
@@ -429,9 +381,9 @@
         "msg_interleave_off": "Prekladanie vypnuté",
         "msg_dmm_function_selection_failed": "Výber funkcie multimetra (DMM) zlyhal",
         "msg_finish_data_transfer_first": "Najprv dokončite prenos dát",
-        "msg_usb_controller_auto": "USB radič: Auto",
+        "msg_usb_controller_auto": "USB radič: Automatický",
         "msg_usb_controller_enabled": "USB radič povolený",
-        "msg_usb_controller_off": "USB radič vypnutý",
+        "msg_usb_controller_off": "USB radič zakázaný",
         "msg_not_enough_memory_for_the_waveform_list": "Nedostatok pamäte pre zoznam priebehov",
         "msg_finish_waveform_save_first": "Najprv dokončite uloženie priebehu",
         "msg_waveform_deleted": "Priebeh odstránený",
@@ -516,15 +468,10 @@
         "msg_measurement_command_busy": "Príkaz merania je zaneprázdnený",
         "msg_thermocouple_set_manual_junction_in_menu": "Termočlánok: nastavte manuálny referenčný spoj v MENU",
         "msg_type_junction": {
-            "full": "Typ {type}: spoj {from}..{to} °C",
-            "args": [
-                "type",
-                "from",
-                "to"
-            ]
+            "full": "Typ {type}: spoj {from}..{to} °C"
         },
-        "msg_center_trigger_needs_y_t": "Vycentrovanie spúšťania vyžaduje Y-T",
-        "msg_trigger_centered": "Spúšťanie vycentrované",
+        "msg_center_trigger_needs_y_t": "Vycentrovanie triggera vyžaduje Y-T",
+        "msg_trigger_centered": "Trigger vycentrovaný",
         "msg_no_record_to_move": "Žiadny záznam na presun",
         "msg_pretrigger_not_in_roll": "Predspustenie: nie v režime Posuv",
         "msg_cannot_run_the_record_is_in_use": "Nemožno spustiť: záznam sa používa",
@@ -577,7 +524,7 @@
         "msg_turn_interleave_ch1_on_first_performance": "Najprv zapnite prekladanie CH1 (Výkon)",
         "msg_needs_ch1_alone_at_10_25_ns": "Vyžaduje iba CH1 pri 10/25 ns, bez Posuv/GEN",
         "msg_measuring_interleave_offset": "Meria sa ofset prekladania...",
-        "msg_needs_interleave_active_and_trigger_auto": "Vyžaduje aktívne prekladanie a spúšťanie Auto",
+        "msg_needs_interleave_active_and_trigger_auto": "Vyžaduje aktívne prekladanie a režim Auto",
         "msg_no_interleave_offset_on_this_model": "Tento model nemá ofset prekladania",
         "msg_finish_hold_calibration_or_recording_first": "Najprv dokončite HOLD, kalibráciu alebo nahrávanie",
         "msg_ground_ch1": "UZEMNIŤ CH1?",
@@ -854,22 +801,18 @@
         "measure_ac_rms": "AC RMS",
         "measure_duty": "Strieda",
         "measure_pulses": "Impulzy (nábežné hrany)",
-        "measure_counter_frequency": "Hardvérová frekvencia / FCNT",
-        "measure_amplitude": "Amplitúda (Horná - Dolná)",
+        "measure_counter_frequency": "HW frekvencia / FCNT",
+        "measure_amplitude": "Amplitúda (Horná-Dolná)",
         "measure_top": "Horná (robustná vysoká)",
         "measure_bottom": "Dolná (robustná nízka)",
         "measurements_title": "MERANIA",
         "basis_record": "Celý záznam (každý bod)",
-        "basis_screen": "Obrazovka (viditeľné okno, rýchle)",
+        "basis_screen": "Obrazovku (viditeľné, rýchle)",
         "from_counter": "Z čítača",
-        "measure_over": "Merať cez",
+        "measure_over": "Merať",
         "short_window": "Krátke okno f/T",
         "channel_readout": {
-            "full": "Odčítanie CH{channel} {index}",
-            "args": [
-                "channel",
-                "index"
-            ]
+            "full": "Odčítanie CH{channel} {index}"
         },
         "channel_title": "KANÁL",
         "acquisition_title": "AKVIZÍCIA",
@@ -887,11 +830,7 @@
         "density_mono": "Mono",
         "channel_on_points": "Zap., {points} b.",
         "channel_off_other_points": {
-            "full": "Vyp., CH{channel} {points} b.",
-            "args": [
-                "channel",
-                "points"
-            ]
+            "full": "Vyp., CH{channel} {points} b."
         },
         "xy_needs_both": "X-Y vyžaduje zapnuté CH1 a CH2",
         "ch1_last_on": "CH1 je posledný zapnutý kanál",
@@ -900,7 +839,7 @@
         "captured": "Nasnímané",
         "rolling": "Rolovanie",
         "deep_memory": "Hlboká pamäť",
-        "deep_higher_rate": "Vyššia vzorkovacia frekvencia",
+        "deep_higher_rate": "Vyššia vzork. frekv.",
         "deep_longer_record": "Dlhší záznam",
         "no_data_value": "Žiadne dáta",
         "analyze_title": "ANALÝZA",
@@ -909,20 +848,20 @@
         "analyze_layout": "Rozloženie",
         "analyze_colors": "Farby",
         "analyze_decoder": "Dekodér",
-        "analyze_rearm_single": "Znova Jednorazový",
+        "analyze_rearm_single": "Znovu spustiť Single",
         "analyze_save_csv": "Uložiť priebeh CSV.gz",
         "analyze_save_raw": "Uložiť priebeh RAW.gz",
         "analyze_spectrum": "FFT spektrum",
         "analyze_spectrum_settings": "Nastavenia FFT",
         "analyze_center_channels": "Vycentrovať kanály",
         "analyze_reset_pan": "Resetovať posun",
-        "analyze_trigger_midpoint": "Spúšť 50 %",
+        "analyze_trigger_midpoint": "Trigger 50 %",
         "analyze_bode": "Bode (FRA)",
         "cursor_time": "Čas",
         "cursor_level": "Úroveň",
-        "cursor_time_level": "Čas+Úroveň",
+        "cursor_time_level": "Čas + Úroveň",
         "cursor_frequency": "Frekvencia",
-        "cursor_frequency_level": "Frekvencia+Úroveň",
+        "cursor_frequency_level": "Frekvencia + Úroveň",
         "trigger_title": "SPÚŠŤ",
         "trigger_type": "Typ",
         "trigger_source": "Zdroj",
@@ -940,7 +879,7 @@
         "trigger_high_level": "Vysoká úroveň",
         "trigger_raw_level": "{name} (surové)",
         "trigger_normal": "Normálny",
-        "trigger_single": "Jednorazový",
+        "trigger_single": "Single",
         "trigger_pulse_width": "Šírka impulzu",
         "trigger_runt": "Krátky impulz",
         "trigger_transition": "Čas nábehu/zostupu",
@@ -997,38 +936,22 @@
         "drive_pwm_always": "Vždy PWM",
         "drive_factory": "Výrobné: DAC <1 kHz",
         "drive_now": {
-            "full": "{drive}, teraz {path}",
-            "args": [
-                "drive",
-                "path"
-            ]
+            "full": "{drive}, teraz {path}"
         },
         "preset_reference": "Referencia 1kHz",
         "dac_codes_range": "Kódy DAC 0-4095",
         "not_available": "Nie je k dispozícii",
         "codes_as_bytes": "Kódy 0-4095 ako 8-bit",
         "amplitude_nominal": {
-            "full": "{amplitude} V (max {maximum}) nom.",
-            "args": [
-                "amplitude",
-                "maximum"
-            ]
+            "full": "{amplitude} V (max {maximum}) nom."
         },
         "awg_none": "Žiadny: MENU pre načítanie",
         "awg_file_points": {
-            "full": "{file}, {points} bod.",
-            "args": [
-                "file",
-                "points"
-            ]
+            "full": "{file}, {points} bod."
         },
         "awg_usb_points": "USB dáta, {points} bod.",
         "frequency_maximum": {
-            "full": "{frequency} (max {maximum})",
-            "args": [
-                "frequency",
-                "maximum"
-            ]
+            "full": "{frequency} (max {maximum})"
         },
         "frequency_clamped": "Frekvencia obmedzená na maximum priebehu",
         "amplitude_clamped": "Amplitúda obmedzená na limit priebehu",
@@ -1038,20 +961,11 @@
         "arbitrary_module_codes_detail": "AWG: kódy 0-4095 odoslané ako bajty modulu 0-255",
         "level_module_nominal": "Amplitúda {volts} V, nominálna hodnota modulu",
         "level_custom_range": {
-            "full": "Vlastný DAC {low}-{high}",
-            "args": [
-                "low",
-                "high"
-            ]
+            "full": "Vlastný DAC {low}-{high}"
         },
         "level_pwm_label": "Logická úroveň PWM, výrobný štítok {label}V",
         "level_dac_label": {
-            "full": "DAC {low}-{high}, výrobný štítok {label}V",
-            "args": [
-                "low",
-                "high",
-                "label"
-            ]
+            "full": "DAC {low}-{high}, výrobný štítok {label}V"
         },
         "awg_not_text": "nie je textový súbor",
         "awg_line_too_long": "príliš dlhý riadok",
@@ -1065,19 +979,11 @@
         "awg_more_than255": "viac ako 255 kódov",
         "awg_not_loaded": "Nenačítané: {reason}",
         "awg_line_error": {
-            "full": "Riadok {line}: {reason}",
-            "args": [
-                "line",
-                "reason"
-            ]
+            "full": "Riadok {line}: {reason}"
         },
         "awg_loading": "Načítava sa {file}...",
         "awg_loaded": {
-            "full": "Načítané {file}: {points} bodov",
-            "args": [
-                "file",
-                "points"
-            ]
+            "full": "Načítané {file}: {points} bodov"
         },
         "measurement_title": "MERANIE",
         "meter_range_row": "Rozsah",
@@ -1086,8 +992,8 @@
         "meter_statistics": "Štatistika",
         "meter_bar_graph": "Stĺpcový graf",
         "meter_bar_unit": "Jednotka mierky stĺpca",
-        "meter_relative": "Relatívne",
-        "hold_row": "Podržanie",
+        "meter_relative": "Relatívny režim (REL)",
+        "hold_row": "Režim podržania (HOLD)",
         "meter_reset_statistics": "Vynulovať štatistiku",
         "meter_csv_logging": "CSV záznam",
         "meter_session_log": "Záznam relácie",
@@ -1101,17 +1007,13 @@
         "meter_trend": "Trend",
         "trend_now": "Teraz",
         "meter_analog": "Analógové",
-        "manual": "Manuálne",
+        "manual": "Manuálny",
         "junction_mcu_startup": "MCU pri štarte",
         "junction_mcu_live": "MCU aktuálne",
         "junction_startup": "Pri štarte",
         "junction_live": "Aktuálne",
         "junction_value": {
-            "full": "{source} {value} °C",
-            "args": [
-                "source",
-                "value"
-            ]
+            "full": "{source} {value} °C"
         },
         "junction_unknown": "{source} --",
         "junction_set": "Nastaviť °C",
@@ -1125,8 +1027,8 @@
         "hold_rearm": "Prah opätovnej prípravy",
         "hold_minimum_readings": "Min. odčítaní",
         "hold_zero_threshold": "Prah nuly",
-        "hold_delayed": "Oneskorené",
-        "hold_stable": "Stabilné",
+        "hold_delayed": "Oneskorený",
+        "hold_stable": "Stabilný",
         "hold_digits": "{count} číslic",
         "hold_notice_delayed": "HOLD: odpočet, potom jedno odčítanie",
         "hold_notice_stable": "HOLD: čaká na jedno stabilné odčítanie",
@@ -1178,29 +1080,17 @@
         "zero_failed_factory": "zlyhalo: výrobná kalibrácia nie je k dispozícii",
         "zero_restore_failed": "hotovo; obnovenie snímania zlyhalo: RUN alebo reštart",
         "calibration_outcome": {
-            "full": "{name} {outcome}",
-            "args": [
-                "name",
-                "outcome"
-            ]
+            "full": "{name} {outcome}"
         },
         "calibration_key": "Kalibrácia",
         "match_reference": "Referencia",
         "match_reference_frequency": "Referenčná frekvencia",
         "match_sine_error_limit": "Chyba sínusu / limit",
         "match_fit_step": {
-            "full": "Prispôsobenie {step}/{steps}",
-            "args": [
-                "step",
-                "steps"
-            ]
+            "full": "Prispôsobenie {step}/{steps}"
         },
         "interleave_offset_saved_at": {
-            "full": "Ofset prekladania {offset} uložený ({mhz} MHz)",
-            "args": [
-                "offset",
-                "mhz"
-            ]
+            "full": "Ofset prekladania {offset} uložený ({mhz} MHz)"
         },
         "interleave_not_quiet": "Vstup nie je pokojný ({spread} kódov): uzemnite CH1",
         "interleave_clipped": "Vstup na limite ADC: uzemnite CH1, neuložené",
@@ -1224,13 +1114,7 @@
         "decode_view_wave": "Priebeh+Anot.",
         "decode_view_split": "Rozdelené",
         "decode_baud_applied": {
-            "full": "Použité {protocol} {baud} bd ({valid} ok, {invalid} chyb.)",
-            "args": [
-                "protocol",
-                "baud",
-                "valid",
-                "invalid"
-            ]
+            "full": "Použité {protocol} {baud} bd ({valid} ok, {invalid} chyb.)"
         },
         "decode_measuring_percent": "meria sa {percent} %",
         "decode_cancelled": "zrušené",
@@ -1239,11 +1123,7 @@
         "decode_hold_first": "Najprv HOLD",
         "decode_no_result": "žiadny výsledok",
         "decode_events_record": {
-            "full": "{count} ud. #{record}",
-            "args": [
-                "count",
-                "record"
-            ]
+            "full": "{count} ud. #{record}"
         },
         "decode_none_status": "žiadny: {status}",
         "decode_decoding": "dekóduje sa",
@@ -1252,12 +1132,7 @@
         "decode_off_nothing": "Dekodér je vypnutý: nie je čo uložiť",
         "decode_nothing_complete": "Žiadne dokončené dekódovanie na uloženie\n{reason}",
         "decode_saving_csv": {
-            "full": "Ukladá sa CSV: {protocol} {count} ud., záznam {record}",
-            "args": [
-                "protocol",
-                "count",
-                "record"
-            ]
+            "full": "Ukladá sa CSV: {protocol} {count} ud., záznam {record}"
         },
         "decode_csv_cancelled_shutdown": "CSV DEKÓDOVANIA ZRUŠENÉ: VYPÍNANIE",
         "bode_start": "Štart",
@@ -1274,28 +1149,13 @@
         "bode_save_csv": "Uložiť CSV",
         "bode_drive_from_generator": "GEN: {level}",
         "bode_ended_all": {
-            "full": "{word}: {valid}/{measured} platných",
-            "args": [
-                "word",
-                "valid",
-                "measured"
-            ]
+            "full": "{word}: {valid}/{measured} platných"
         },
         "bode_ended_part": {
-            "full": "{word} {measured}/{count}, {valid} platných",
-            "args": [
-                "word",
-                "measured",
-                "count",
-                "valid"
-            ]
+            "full": "{word} {measured}/{count}, {valid} platných"
         },
         "bode_sweep_progress": {
-            "full": "Rozmietanie {measured}/{count}",
-            "args": [
-                "measured",
-                "count"
-            ]
+            "full": "Rozmietanie {measured}/{count}"
         },
         "bode_stopped": "Stop",
         "bode_done": "Hotovo",
@@ -1317,7 +1177,7 @@
         "companion_wireless_swd": "Bezdrôtové SWD",
         "companion_wifi_mode": "Režim Wi-Fi",
         "companion_tx_power": "Vysielací výkon Wi-Fi",
-        "companion_find_networks": "Nájsť siete Wi-Fi",
+        "companion_find_networks": "Nájsť Wi-Fi siete",
         "companion_wifi_scpi": "Wi-Fi SCPI",
         "companion_bluetooth": "Bluetooth LE",
         "companion_sleep_idle": "Uspať pri nečinnosti",
@@ -1342,15 +1202,10 @@
         "companion_signal_fair": "Stredný",
         "companion_signal_weak": "Slabý",
         "companion_signal_value": {
-            "full": "{signal} dBm ({quality})",
-            "args": ["signal", "quality"]
+            "full": "{signal} dBm ({quality})"
         },
         "companion_network_signal": {
-            "full": "{security} {signal} dBm",
-            "args": [
-                "security",
-                "signal"
-            ]
+            "full": "{security} {signal} dBm"
         },
         "companion_starting": "Spúšťa sa",
         "companion_stopping": "Zastavuje sa",
@@ -1371,11 +1226,7 @@
         "session_empty": "Prázdne",
         "session_unfinished": "{mode} nedokončené",
         "session_mode_span": {
-            "full": "{mode} {span}",
-            "args": [
-                "mode",
-                "span"
-            ]
+            "full": "{mode} {span}"
         },
         "session_reading_percent": "Číta sa {percent} %",
         "session_recording": "Zaznamenáva sa {file}",
@@ -1387,58 +1238,28 @@
         "screenshot_saving": "Ukladá sa snímka obrazovky: {percent} %",
         "screenshot_saved": "Obrázok uložený ako {file}",
         "screenshots_cleared": {
-            "full": "Snímky obrazovky vymazané: {done}/{total}",
-            "args": [
-                "done",
-                "total"
-            ]
+            "full": "Snímky obrazovky vymazané: {done}/{total}"
         },
         "screenshots_deleting": {
-            "full": "Odstraňujú sa obrázky: {done}/{total}",
-            "args": [
-                "done",
-                "total"
-            ]
+            "full": "Odstraňujú sa obrázky: {done}/{total}"
         },
         "waveforms_cleared": {
-            "full": "Priebehy vymazané: {done}/{total}",
-            "args": [
-                "done",
-                "total"
-            ]
+            "full": "Priebehy vymazané: {done}/{total}"
         },
         "waveforms_deleting": {
-            "full": "Odstraňujú sa priebehy: {done}/{total}",
-            "args": [
-                "done",
-                "total"
-            ]
+            "full": "Odstraňujú sa priebehy: {done}/{total}"
         },
         "waveforms_cleanup_stopped": {
-            "full": "Čistenie priebehov zastavené: {done}/{total} odstránených",
-            "args": [
-                "done",
-                "total"
-            ]
+            "full": "Čistenie priebehov zastavené: {done}/{total} odstránených"
         },
         "waveform_no_space_csv": "Nedostatok voľného miesta pre {format}\nSkúste RAW.gz alebo kratší záznam.",
         "waveform_no_space_raw": "Nedostatok voľného miesta pre {format}\nSkúste kratší záznam.",
         "waveform_workspace_busy": "Pracovný priestor priebehu {format} je zaneprázdnený",
         "waveform_needs_csv": {
-            "full": "Priebeh {format} vyžaduje {needed} KiB, voľných {free} KiB\nSkúste CSV.gz alebo RAW.gz.",
-            "args": [
-                "format",
-                "needed",
-                "free"
-            ]
+            "full": "Priebeh {format} vyžaduje {needed} KiB, voľných {free} KiB\nSkúste CSV.gz alebo RAW.gz."
         },
         "waveform_needs_raw": {
-            "full": "Priebeh {format} vyžaduje {needed} KiB, voľných {free} KiB\nSkúste kratší záznam.",
-            "args": [
-                "format",
-                "needed",
-                "free"
-            ]
+            "full": "Priebeh {format} vyžaduje {needed} KiB, voľných {free} KiB\nSkúste kratší záznam."
         },
         "waveform_no_space": "Nedostatok voľného miesta pre tento priebeh",
         "waveform_storage_error": "Uloženie priebehu zlyhalo: chyba úložiska",
@@ -1450,43 +1271,33 @@
         "result_pending": "čaká sa",
         "result_not_applicable": "Neuplatňuje sa",
         "preferences_applied": {
-            "full": "Režim {mode}; Osciloskop {scope}; GEN {generator}; DMM {meter}",
-            "args": [
-                "mode",
-                "scope",
-                "generator",
-                "meter"
-            ]
+            "full": "Režim {mode}; Osciloskop {scope}; GEN {generator}; DMM {meter}"
         },
         "run_mode_exceeds_spec": "Použité {mhz} MHz (nad rámec špecifikácie)",
         "run_mode_outcome_mhz": {
-            "full": "{outcome}: {mhz} MHz",
-            "args": [
-                "outcome",
-                "mhz"
-            ]
+            "full": "{outcome}: {mhz} MHz"
         },
         "boot_guard_unavailable": "360 MHz nespustené: ochrana zavádzania nedostupná; aktívnych 200 MHz",
         "boot_guard_not_confirmed": "Štart 360 MHz nepotvrdený; aktívnych 200 MHz",
         "boot_guard_not_confirmed_saved": "Štart 360 MHz nepotvrdený; režim behu nastavený na 200 MHz",
         "pretrigger_value": "Predspúšť {value}",
         "pretrigger_for_run": "Predspúšť {value} pre RUN",
-        "adjustment_for_run": {"full": "{parameter} pre RUN", "args": ["parameter"], "note": "Title of a Scope pop-up for a change staged while the capture is held"},
+        "adjustment_for_run": {"full": "{parameter} pre RUN", "note": "Title of a Scope pop-up for a change staged while the capture is held"},
         "pretrigger_at_maximum": "Predspúšť na 100 %",
         "pretrigger_at_minimum": "Predspúšť na 0 %",
         "midpoint_needs_capture": "50 % vyžaduje dokončené snímanie kanála",
         "midpoint_pretrigger_only": "Predspúšť 50 %; úroveň vyžaduje snímanie",
         "midpoint_done": "Úroveň spúšte a predspúšť 50 %",
-        "appearance_scheme": "Schéma",
-        "appearance_element": "Prvok",
+        "appearance_scheme": "Farebná schéma",
+        "appearance_element": "Vzhľad položky",
         "appearance_font": "Písmo",
         "appearance_style": "Štýl",
-        "appearance_reset_element": "Obnoviť prvok",
+        "appearance_reset_element": "Obnoviť vzhľad",
         "appearance_reset_all": "Obnoviť všetko",
-        "appearance_default": "Predvolené",
-        "appearance_all_reset": "Všetky prvky obnovené na základné",
-        "appearance_element_reset": "Prvok obnovený na základný",
-        "preset_hybrid": "Hybridný",
+        "appearance_default": "Predvolená",
+        "appearance_all_reset": "Všetky vzhľady boli obnovené na pôvodné",
+        "appearance_element_reset": "Vzhľad bol obnovený na pôvodný",
+        "preset_hybrid": "Hybridná",
         "style_thin": "Tenký",
         "style_bold": "Tučný",
         "scheme_current": "Aktuálna",
@@ -1538,38 +1349,26 @@
         "no_completed_capture": "Žiadne dokončené snímanie",
         "generator_note": "GEN {frequency}",
         "generator_note_shape": {
-            "full": "GEN {shape} {frequency}",
-            "args": [
-                "shape",
-                "frequency"
-            ]
+            "full": "GEN {shape} {frequency}"
         },
         "generator_note_halved": {
-            "full": "GEN {shape} {frequency}, ADC max /2",
-            "args": [
-                "shape",
-                "frequency"
-            ]
+            "full": "GEN {shape} {frequency}, ADC max /2"
         },
         "zoom_note": {
             "full": "PRIBLÍŽENIE {factor}  Hore/Dolu priblíženie  L/P {direction}",
-            "note": "Up/Dn and L/R are the arrow keys",
-            "args": [
-                "factor",
-                "direction"
-            ]
+            "note": "Up/Dn and L/R are the arrow keys"
         },
-       "zoom_earlier_later": "staršie/novšie",
+        "zoom_earlier_later": "staršie/novšie",
         "zoom_later_earlier": "novšie/staršie",
         "zoom_all": "všetko",
         "scale_of": "Mierka {channel}",
         "next_scale": "Ďalšia {scale}",
         "card_position": "Pozícia",
-        "card_trigger": "Spúšť",
+        "card_trigger": "Trigger",
         "card_rise_fall": "Nábeh/Zostup",
         "card_zoom": "Priblíženie {factor}",
         "card_cursor": "Kurzor",
-        "card_analyze": "Analyzovať",
+        "card_analyze": "Analýza",
         "cursor_time_a": "Čas A",
         "cursor_time_b": "Čas B",
         "cursor_frequency_a": "Frekv.A",
@@ -1643,7 +1442,7 @@
         "controls_counter_average": "Priemerované merania",
         "controls_counter_decimals": "Desatinné miesta",
         "controls_clock_correction": "Korekcia hodín",
-        "controls_no_edges": "Žiadne napočítané hrany",
+        "controls_no_edges": "Nenapočítané hrany",
         "controls_below5khz": "CH{channel} pod 5 kHz",
         "controls_vectors": "Vektory",
         "controls_points": "Body",
@@ -1652,12 +1451,12 @@
         "controls_grid_major": "Hlavná",
         "controls_grid_axes": "Osi",
         "controls_grid_none": "Žiadna",
-        "controls_peak": "Maximum",
+        "controls_peak": "Maximálne",
         "controls_hd_mean": "Priemer HD",
-        "controls_auto_reduction": "Auto (HD/Maximum)",
+        "controls_auto_reduction": "Auto (HD/Maximálne)",
         "controls_linear": "Lineárna",
-        "controls_sinc": "Sinc",
-        "controls_spline": "Spline",
+        "controls_sinc": "Sínus kardinálny",
+        "controls_spline": "Splajnová",
         "controls_dbfs": "dBFS",
         "controls_no_signal": "Žiadny signál",
         "controls_trace_frequency": "Frekvencia stopy (~)",
@@ -1678,19 +1477,14 @@
         "generator_sending": "ODOSIELA SA",
         "generator_applied": "Použité {frequency}",
         "generator_applied_points": {
-            "full": "Použité {frequency}, {points} bodov pri {rate}",
-            "args": [
-                "frequency",
-                "points",
-                "rate"
-            ]
+            "full": "Použité {frequency}, {points} bodov pri {rate}"
         },
         "generator_fixed": "Fixné",
         "generator_points": "{points} bodov",
         "meter_stale": "NEAKTUÁLNE",
         "meter_no_value": "ŽIADNA HODNOTA",
         "meter_invalid": "NEPLATNÉ",
-        "meter_overload": "PREŤAŽENIE",
+        "meter_overload": "OL",
         "meter_live": "LIVE",
         "meter_waiting": "Čakanie",
         "meter_measurement": "Meranie",
@@ -1742,28 +1536,13 @@
         "bode_measuring_first": "Meria sa prvý bod",
         "bode_no_points": "Žiadne body: F1 Spustiť",
         "bode_point_invalid": {
-            "full": "#{index}  {frequency}  neplatné: {reason}",
-            "args": [
-                "index",
-                "frequency",
-                "reason"
-            ]
+            "full": "#{index}  {frequency}  neplatné: {reason}"
         },
         "bode_point_weak": {
-            "full": "#{index}  {frequency}  {gain} dB  fáza {none}  slabý CH2",
-            "args": [
-                "index",
-                "frequency",
-                "gain",
-                "none"
-            ]
+            "full": "#{index}  {frequency}  {gain} dB  fáza {none}  slabý CH2"
         },
         "bode_centre_kind": {
-            "full": "{name} {kind}",
-            "args": [
-                "name",
-                "kind"
-            ]
+            "full": "{name} {kind}"
         },
         "bode_notch_word": "zárez",
         "bode_peak_word": "vrchol",
@@ -1784,24 +1563,13 @@
         "bode_gain_margin": "Zisková rezerva",
         "bode_phase_margin": "Fázová rezerva",
         "bode_run_line": {
-            "full": "Beh {start}-{stop}, {density}/dek., ustálenie {settle} ms",
-            "args": [
-                "start",
-                "stop",
-                "density",
-                "settle"
-            ]
+            "full": "Beh {start}-{stop}, {density}/dek., ustálenie {settle} ms"
         },
         "bode_run_averages": ", PRM {count}",
         "bode_no_run": "Zatiaľ žiadny beh: F1 Spustiť",
         "bode_drive_module": "Budenie z GEN: sínus, {amplitude} (menov.hodnota modulu)",
         "bode_drive_custom": {
-            "full": "Budenie {drive}: sínus, kódy DAC {low}-{high}",
-            "args": [
-                "drive",
-                "low",
-                "high"
-            ]
+            "full": "Budenie {drive}: sínus, kódy DAC {low}-{high}"
         },
         "bode_drive_generator_level": "Budenie z GEN: sínus, úroveň {level}",
         "bode_drive_level": "Budenie: sínus, úroveň {level}",
@@ -1809,11 +1577,7 @@
         "bode_rule_peak": "-3 dB: najbližšie na každej strane vrcholu",
         "bode_rule_margins": "Rezervy: najmenšia; -- žiadna nespĺňa podmienku",
         "bode_index_invalid": {
-            "full": "#{index} neplatné: {reason}",
-            "args": [
-                "index",
-                "reason"
-            ]
+            "full": "#{index} neplatné: {reason}"
         },
         "decoder_notice_off": "Dekodér vypnutý: osciloskop v základnom režime",
         "decoder_notice_spi": "SPI bez CS: slová z medzier alebo manuálneho štartu",
@@ -1850,11 +1614,7 @@
         "decoder_fd_rate": "Dátová rýchlosť FD",
         "decoder_fd_sample_point": "Dátový VB FD",
         "decoder_threshold_channel": {
-            "full": "Prah {role} {channel}",
-            "args": [
-                "role",
-                "channel"
-            ]
+            "full": "Prah {role} {channel}"
         },
         "decoder_threshold": "Prah {pair}",
         "decoder_hysteresis": "Hysterézia",
@@ -1866,18 +1626,10 @@
         "decoder_live_unavailable": "Live (nedostupné)",
         "decoder_complete": "Dokončené",
         "decoder_sda_scl_channels": {
-            "full": "SDA CH{sda}, SCL CH{scl}",
-            "args": [
-                "sda",
-                "scl"
-            ]
+            "full": "SDA CH{sda}, SCL CH{scl}"
         },
         "decoder_sclk_data_channels": {
-            "full": "SCLK CH{sclk}, dáta CH{data}",
-            "args": [
-                "sclk",
-                "data"
-            ]
+            "full": "SCLK CH{sclk}, dáta CH{data}"
         },
         "decoder_parity_none": "Žiadna",
         "decoder_parity_even": "Párna",
@@ -1896,15 +1648,11 @@
         "decoder_differential": "Data+ CH1 - Data- CH2",
         "decoder_inverted_idle_low": "Invertovaný (pokojový stav nízky)",
         "decoder_normal_idle_high": "Normálny (pokojový stav vysoký)",
-        "decoder_manual_millivolts": "Manuálne (mV)",
+        "decoder_manual_millivolts": "Manuálna (mV)",
         "decoder_auto_floor": {
-            "full": "Auto ({percent} %, min. {volts} V)",
-            "args": [
-                "percent",
-                "volts"
-            ]
+            "full": "Auto ({percent} %, min. {volts} V)"
         },
-        "decoder_auto_swing": "Auto ({percent} % z kmitu)",
+        "decoder_auto_swing": "Automatická ({percent} % z kmitu)",
         "decoder_live_refused": "Live ešte nie je k dispozícii: Dokončené",
         "decode_decoding_record": "Dekóduje sa záznam...",
         "decode_waiting_record": "Čakanie na záznam",
@@ -1916,11 +1664,7 @@
         "decode_unsupported": "Tento firmvér to nedekóduje",
         "decode_coupling": "Zdroj má AC väzbu: nastavte DC na CH1 a CH2",
         "gain_apply_to_tip": {
-            "full": "Priveďte {volts} na hrot CH{channel}",
-            "args": [
-                "volts",
-                "channel"
-            ]
+            "full": "Priveďte {volts} na hrot CH{channel}"
         },
         "gain_cell": "Bunka",
         "gain_step": "Krok",
@@ -1932,21 +1676,13 @@
         "gain_measured_span": "Nameraný rozsah",
         "gain_correction": "Korekcia",
         "gain_now": {
-            "full": "{value} (teraz {current})",
-            "args": [
-                "value",
-                "current"
-            ]
+            "full": "{value} (teraz {current})"
         },
         "gain_at_limit": "Na limite ADC",
         "gain_unstable": "Nestabilné",
         "gain_outside_zero": "Mimo nulového rozsahu",
         "gain_phase_percent": {
-            "full": "{phase} {percent} %",
-            "args": [
-                "phase",
-                "percent"
-            ]
+            "full": "{phase} {percent} %"
         },
         "zero_applying": "Používa sa",
         "zero_restoring": "Obnovuje sa",
@@ -1980,18 +1716,10 @@
         "match_probes_swapped": "Sondy vymenené",
         "match_swap": "Vymeniť sondy",
         "match_target": {
-            "full": "CH{target} na CH{reference}",
-            "args": [
-                "target",
-                "reference"
-            ]
+            "full": "CH{target} na CH{reference}"
         },
         "match_pass_percent": {
-            "full": "Priechod {pass} {percent} %",
-            "args": [
-                "pass",
-                "percent"
-            ]
+            "full": "Priechod {pass} {percent} %"
         },
         "sample_rate_title": "VZORKOVACIA FREKVENCIA",
         "frequency_title": "FREKVENCIA",
