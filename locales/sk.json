@@ -917,7 +917,7 @@
         "amplitude": "Amplitúda (VPP)",
         "dac_minimum": "DAC min",
         "dac_maximum": "DAC max",
-        "preset": "Prednastavenie",
+        "preset": "Prednastavenie (FRQ)",
         "frequency": {
             "full": "Frekvencia (FREQ)",
             "short": "Frekvencia"
@@ -1468,7 +1468,10 @@
         "controls_remove_dc": "Odstrániť DC zložku",
         "controls_infinite": "Nekonečne",
         "controls_off_density": "Vypnuté (hustota {seconds} s)",
-        "card_shape_positive_sine": "Poz.sínus",
+        "card_shape_positive_sine": {
+            "full": "Kladný sínus",
+            "short": "Klad. sínus"
+        },
         "card_shape_arbitrary": "AWG",
         "card_shape_invalid": "Neplatný",
         "card_parameters": "Parametre",
