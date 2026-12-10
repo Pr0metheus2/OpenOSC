@@ -923,7 +923,7 @@
         "amplitude": "Amplitúda (VPP)",
         "dac_minimum": "DAC min",
         "dac_maximum": "DAC max",
-        "preset": "Prednastavenie (FRQ)",
+        "preset": "Prednastavenie",
         "frequency": {
             "full": "Frekvencia (FREQ)",
             "short": "Frekvencia"
