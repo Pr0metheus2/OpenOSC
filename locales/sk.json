@@ -142,6 +142,8 @@
         "settings_menu_contrast": "Kontrast ponuky",
         "settings_appearance": "Vzhľad",
         "settings_reading_digits_size": "Veľkosť číslic pri čítaní",
+        "settings_dmm_f1_default_function": "F1 predvolená funkcia",
+        "settings_dmm_f2_default_function": "F2 predvolená funkcia",
         "settings_dmm_remember_function": "DMM: zapamätať funkciu",
         "settings_auto_key": "AUTO klávesa",
         "settings_auto_offset": {
@@ -265,7 +267,7 @@
         "reset_zoom_pan": "Obnoviť priblíženie a posun",
         "shortcut_cursor_settings": "Nastavenia kurzora",
         "shortcut_measurements": "Merania",
-        "shortcut_acquisition": "Zber dát",
+        "shortcut_acquisition": "Zber dát (Akvizícia)",
         "usb_auto_only": "Auto (iba {mhz} MHz)",
         "usb_enabled_only": "Povolené (iba {mhz} MHz)",
         "disabled": "Zakázaný",
@@ -818,7 +820,7 @@
             "full": "Odčítanie CH{channel} {index}"
         },
         "channel_title": "KANÁL",
-        "acquisition_title": "AKVIZÍCIA",
+        "acquisition_title": "ZBER DÁT (AKVIZÍCIA)",
         "channel": "Kanál",
         "coupling": "Väzba",
         "probe": "Sonda",
@@ -848,14 +850,14 @@
         "analyze_title": "ANALÝZA",
         "analyze_display": "Zobrazenie",
         "analyze_cursors": "Kurzorové značky",
-        "analyze_layout": "Rozloženie",
+        "analyze_layout": "Rozloženie osciloskopu",
         "analyze_colors": "Farby",
         "analyze_decoder": "Dekodér",
         "analyze_rearm_single": "Znovu spustiť Single",
         "analyze_save_csv": "Uložiť priebeh CSV.gz",
         "analyze_save_raw": "Uložiť priebeh RAW.gz",
         "analyze_spectrum": "FFT spektrum",
-        "analyze_spectrum_settings": "Nastavenia FFT",
+        "analyze_spectrum_settings": "Nastavenie spektra (FFT)",
         "analyze_center_channels": "Vycentrovať kanály",
         "analyze_reset_pan": "Resetovať posun",
         "analyze_trigger_midpoint": "Trigger 50 %",
@@ -923,7 +925,7 @@
         "amplitude": "Amplitúda (VPP)",
         "dac_minimum": "DAC min",
         "dac_maximum": "DAC max",
-        "preset": "Prednastavenie (FRQ)",
+        "preset": "Prednastavenie",
         "frequency": {
             "full": "Frekvencia (FREQ)",
             "short": "Frekvencia"
@@ -1636,7 +1638,7 @@
         "decoder_point": "bod {point}",
         "decoder_live": "Live",
         "decoder_live_unavailable": "Live (nedostupné)",
-        "decoder_complete": "Dokončené",
+        "decoder_complete": "Kompletné",
         "decoder_sda_scl_channels": {
             "full": "SDA CH{sda}, SCL CH{scl}"
         },
