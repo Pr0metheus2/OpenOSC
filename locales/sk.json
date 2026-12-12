@@ -325,8 +325,9 @@
         "memory_free": "Voľná",
         "memory_size": "Veľkosť",
         "memory_gui_heap": {
-            "full": "Halda GUI",
-            "short": "Halda"
+            "full": "Dynamická pamäť GUI",
+            "short": "Dynamická pamäť",
+            "compact": "Dyn.pamäť"
         },
         "memory_heap_detail": {
             "full": "Špička {peak}, najväčší voľný blok {block}",
@@ -920,13 +921,16 @@
         "wave": "Priebeh",
         "duty": {
             "full": "Strieda (DUTY)",
-            "short": "Strieda"
+            "short": "DUTY"
         },
         "amplitude": "Amplitúda (VPP)",
         "dac_minimum": "DAC min",
         "dac_maximum": "DAC max",
         "preset": "Prednastavenie",
-        "frequency": "Frekvencia",
+        "frequency": {
+            "full": "Frekvencia (FREQ)",
+            "short": "Frekvencia"
+        },
         "square_out": "Obdĺžnikový výstup",
         "awg_file": "AWG súbor",
         "shape_sine": "Sínus",
@@ -1610,12 +1614,16 @@
         "decoder_parity": "Parita",
         "decoder_stop_bits": "Stop bity",
         "decoder_bit_order": "Poradie bitov",
-        "decoder_data_format": "Formát údajov",
+        "decoder_data_format": "Formát dát",
         "decoder_format_hex": "Hex",
         "decoder_format_ascii": "ASCII",
         "decoder_dshot_bidirectional": "Obojsmerný",
         "decoder_dshot_normal": "Jednosmerný",
-        "decoder_dcf77_baseband": "Základné pásmo",
+        "decoder_dcf77_baseband": {
+            "full": "Základné pásmo",
+            "short": "Zákl. pásmo",
+            "compact": "Pásmo"
+        },
         "decoder_dcf77_am": "77.5kHz AM",
         "decoder_idle_level": "Pokojová úroveň",
         "decoder_sda_scl": "SDA / SCL",
