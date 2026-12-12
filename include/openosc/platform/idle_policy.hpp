@@ -21,7 +21,7 @@ struct IdleSettings {
     Wake wake=Wake::Off;
     bool meterWakes() const { return wake==Wake::Meter || wake==Wake::Both; }
     bool scopeWakes() const { return wake==Wake::Scope || wake==Wake::Both; }
-    static constexpr uint32_t BacklightChoices[]={0,30,60,120}; // backlightSeconds: Off or these.
+    static constexpr uint32_t BacklightChoices[]={0,30,60,120,300,600}; // backlightSeconds: Off, seconds, or 5/10 minutes.
     static constexpr uint32_t DimLevels[]={0,5,10,15,20,25};
     static constexpr uint32_t OffChoices[]={0,15,30,60}, LegacyOff[]={1,10,120};
     static bool legacyOff(uint32_t minutes) { for (uint32_t m : LegacyOff) if (m==minutes) return true; return false; }

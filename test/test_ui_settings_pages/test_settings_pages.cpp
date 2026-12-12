@@ -290,6 +290,35 @@ void test_dmm_function_memory_setting_round_trip() {
     }
 }
 
+void test_backlight_timeout_longer_choices_round_trip() {
+    using Page = ui::SettingsPage;
+    using Action = ui::SettingsAction;
+    ui::SettingsMenu settings;
+    settings.open(Page::Power, Action::BacklightTimeout);
+    const auto row = settings.selected();
+    Preferences initial, decoded;
+    ui::SettingsProperties rows(settings, initial, initial.scope.runMode);
+    TEST_ASSERT_EQUAL_UINT(6, rows.options(row));
+
+    char name[24];
+    rows.optionName(row, 4, name, sizeof name);
+    TEST_ASSERT_EQUAL_STRING("5 min", name);
+    rows.optionName(row, 5, name, sizeof name);
+    TEST_ASSERT_EQUAL_STRING("10 min", name);
+
+    static char json[PreferencesJson::MaxBytes + 1];
+    const uint32_t values[] = {300, 600};
+    for (unsigned i = 0; i < 2; ++i) {
+        TEST_ASSERT_TRUE(rows.choose(row, i + 4));
+        TEST_ASSERT_EQUAL_UINT32(values[i], rows.preferences().idle.backlightSeconds);
+        TEST_ASSERT_TRUE(rows.preferences().valid());
+        const size_t bytes = PreferencesJson::encode(rows.preferences(), json, sizeof json);
+        TEST_ASSERT_GREATER_THAN_UINT(0, bytes);
+        TEST_ASSERT_TRUE(PreferencesJson::parse(json, bytes, decoded));
+        TEST_ASSERT_EQUAL_UINT32(values[i], decoded.idle.backlightSeconds);
+    }
+}
+
 // Wireless Module retention: the last confirmed power and Wi-Fi mode in companion.power/wifi_mode, written
 // only when either differs from off; an unknown mode reads as off and never refuses the file.
 void test_companion_retention_round_trip() {
@@ -727,6 +756,7 @@ int main() {
     RUN_TEST(test_memory_page_accounting);
     RUN_TEST(test_every_settings_page_in_every_language);
     RUN_TEST(test_dmm_function_memory_setting_round_trip);
+    RUN_TEST(test_backlight_timeout_longer_choices_round_trip);
     RUN_TEST(test_companion_retention_round_trip);
     RUN_TEST(test_adjustment_popups_setting_round_trip);
     RUN_TEST(test_scope_keep_zoom_setting_round_trip);
