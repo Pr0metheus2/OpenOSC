@@ -110,6 +110,8 @@
         "settings_menu_contrast": "Contrasto menu",
         "settings_appearance": "Aspetto",
         "settings_reading_digits_size": "Dimensione cifre lettura",
+        "settings_dmm_f1_default_function": "Funzione predefinita per F1",
+        "settings_dmm_f2_default_function": "Funzione predefinita per F2",
         "settings_dmm_remember_function": "DMM: ricorda funzione",
         "settings_auto_key": "Tasto AUTO",
         "settings_auto_offset": "Offset verticale AUTO",
