@@ -48,6 +48,7 @@ void ApplicationController::serviceMcuTemperature(uint32_t now) {
 [[gnu::noinline]] void ApplicationController::bootNotice(const PreferencesResult &applied) {
     char result[112]; applied.text(result,sizeof result);
     if (bootStart_.notice != TextId::Count) view_.notify(Tooltip::Critical, tr(bootStart_.notice), Board::milliseconds());
+    else if (fs_.readOnly()) view_.notify(Tooltip::Critical, tr(TextId::MsgCheckFatRecovery), Board::milliseconds());
     else if (!applied.ok()) view_.notify(Tooltip::Critical, result,Board::milliseconds());
     else if (preferences_.error()) view_.notify(Tooltip::Critical, preferences_.error(), Board::milliseconds());
     else if (preferences_.repaired() && preferences_.restored()) view_.notify(Tooltip::Critical, tr(TextId::MsgBadSettingsArchivedBackupCopyRestored), Board::milliseconds());
@@ -87,6 +88,7 @@ void ApplicationController::serviceMcuTemperature(uint32_t now) {
     // CDC engine Other while it lends it to the wireless link (takeCompanionSerial).
     scpi::Engine tmcEngine(tmcBackend, scpi::Engine::Transport::Usb), serialEngine(serialBackend, scpi::Engine::Transport::Usb);
     InstrumentUsb usb(tmcEngine,serialEngine); usb_ = &usb;
+    data_.frameHosts().attachWaveforms(usb);
 #ifdef OPENOSC_DIAG_MAILBOX
     // Diagnostic builds: the SWD mailbox, served through a backend of its own (local_control.hpp).
     InstrumentBackend localBackend(*this);
@@ -397,8 +399,12 @@ void ApplicationController::onKeys(const KeyEvents& events, uint32_t now) {
     }
     // The saved DMM sessions take every key but MODE, the MENU hold (Settings) and the HOLD hold (a
     // screenshot of the trend), which act as anywhere; leaving drops the browser (serviceMeterLog).
-    if (panel_ == Panel::Sessions && !((events.shortPress | events.longPress) & Keypad::Mode) &&
-        !(events.longPress & (Keypad::Menu | Keypad::HoldSave))) { sessionKeys(events, keys, now); return; }
+    if (panel_ == Panel::Sessions) {
+        const bool leave = ((events.shortPress | events.longPress) & Keypad::Mode) ||
+                           (events.longPress & (Keypad::Menu | Keypad::HoldSave));
+        // F4 explicitly stops a clear and reports its progress. Never silently abandon a partial clear.
+        if (logsClearing() || !leave) { sessionKeys(events, keys, now); return; }
+    }
     if ((events.shortPress | events.longPress) & Keypad::Mode) {
         const auto target = events.shortPress & Keypad::Mode ? nextMode(state_.mode) : heldMode(state_.mode);
         if (selectMode(target, now) == ModeChange::Refused) view_.notify(Tooltip::Critical, tr(TextId::MsgCannotSwitchMeasurementHardware),now);
@@ -482,7 +488,8 @@ void ApplicationController::store(uint32_t now) {
     if (!pending) { saveProblem_ = saveWarned_ = nullptr; saveCheckedAt_ = now - 60000; saveWarnedAt_ = now - 600000; }
     else if (opened || int32_t(now - saveCheckedAt_) >= 60000) {
         saveCheckedAt_ = now;
-        saveProblem_ = !fs_.mounted() ? tr(TextId::MsgNoStorageSettingsWillNotSave) : !fs_.refreshFree() ? tr(TextId::MsgStorageErrorSettingsMayNotSave)
+        saveProblem_ = fs_.readOnly() ? tr(TextId::MsgCheckFatRecovery)
+                     : !fs_.mounted() ? tr(TextId::MsgNoStorageSettingsWillNotSave) : !fs_.refreshFree() ? tr(TextId::MsgStorageErrorSettingsMayNotSave)
                      : fs_.freeBytes() < 16384 ? tr(TextId::MsgStorageFullSettingsWillNotSave) : nullptr;
     }
     if (uiReady_ && state_.settingsOpen && !settingsMenu_.information() && (saveProblem_ != before || pending != saveShownPending_))
