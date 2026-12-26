@@ -50,6 +50,47 @@ Result asTemperature(const Result &packet, const TemperatureSettings &settings, 
     Decimal::fixed(shown, result.decimals, result.mainText, sizeof result.mainText);
     return result;
 }
+// A voltage packet as the current of the clamp that gives it: the meter's own digits, the decimal point
+// and the unit moved, nothing rounded. Another function's packet is returned as it is.
+Result asClampCurrent(const Result &packet, CurrentClamp::Scale scale) {
+    const auto function = Functions::identify(packet);
+    NumericValue volt;
+    if (scale == CurrentClamp::Off || Functions::quantity(function) != Quantity::Voltage ||
+        !UnitParser::parse("1", packet.unit, volt)) return packet;
+    Result result = packet;
+    unsigned range = ClampReading::NoRange;
+    Ranges::current(packet, &range);
+    result.clamp = {scale, uint8_t(function), uint8_t(range)};
+    result.primary.quantity = Quantity::Current;
+    // The last digit's power of ten in amperes, then the first unit that shows it with 0 to 4 decimals. An
+    // OL or dashes without a point say nothing of it: amperes.
+    const bool layout = packet.decimals != 255 || packet.primary.valid();
+    const int digit = int(std::lround(std::log10(volt.si))) - int(layout ? Resolution::decimals(packet) : 0) + CurrentClamp::exponent(scale);
+    static constexpr struct { const char *name; int exponent; } Units[] = {{"A", 0}, {"mA", -3}, {"kA", 3}};
+    const auto *unit = std::find_if(std::begin(Units), std::end(Units), [&](const auto &u) { return u.exponent >= digit && u.exponent <= digit + 4; });
+    if (!layout || unit == std::end(Units)) unit = Units;
+    const unsigned decimals = unsigned(std::max(0, unit->exponent - digit));
+    std::strcpy(result.unit, unit->name);
+    std::strcpy(result.rawUnit, unit->name);
+    if (layout) result.decimals = uint8_t(decimals);
+    if (!packet.primary.valid()) return result; // OL and dashes keep their text.
+    char digits[sizeof result.mainText];
+    unsigned count = 0;
+    for (const char *c = packet.mainText; *c; ++c) if (*c >= '0' && *c <= '9') digits[count++] = *c;
+    // One digit before the point; more only where they count.
+    unsigned first = 0;
+    while (count - first > decimals + 1 && digits[first] == '0') ++first;
+    char *out = result.mainText;
+    if (packet.mainText[0] == '-') *out++ = '-';
+    const unsigned kept = count - first, zeros = kept > decimals ? 0 : decimals + 1 - kept;
+    for (unsigned i = 0; i < zeros + kept; ++i) {
+        if (decimals && i + decimals == zeros + kept) *out++ = '.';
+        *out++ = i < zeros ? '0' : digits[first + i - zeros];
+    }
+    *out = 0;
+    UnitParser::parse(result.mainText, result.unit, result.primary);
+    return result;
+}
 }
 
 void Session::resetTemperatureReading(uint64_t nowUs) {
@@ -76,6 +117,21 @@ void Session::thermocouple(bool enabled, uint64_t nowUs) {
     thermocouple_ = enabled;
     resetTemperatureReading(nowUs);
 }
+Result Session::view(const Result &packet) const {
+    if (thermocouple_ || packet.primary.quantity == Quantity::Temperature)
+        return asTemperature(packet, temperatureSettings_, thermocouple_, mcuJunction());
+    return asClampCurrent(packet, clamp_);
+}
+void Session::configureClamp(CurrentClamp::Scale scale) {
+    if (scale >= CurrentClamp::Count || scale == clamp_) return;
+    clamp_ = scale;
+    if (thermocouple_ || Functions::quantity(Functions::identify(latest_)) != Quantity::Voltage) return;
+    userHold_ = frozen_ = false;
+    relative_.clear();
+    reselect();
+    shown_ = view(latest_);
+}
+Function Session::reported(const Result &reading) const { return Functions::reported(reading, functionOf(reading)); }
 Function Session::functionOf(const Result &reading) const {
     if (thermocouple_) return Function::Temperature;
     const auto physical = Functions::identify(reading);
@@ -291,6 +347,43 @@ bool OverloadSettle::skip(const Result &result, bool held) {
     --left_;
     return true;
 }
+bool VoltageSettle::shifted(const Result &packet, const Result &previous) {
+    unsigned from = 0, to = 0;
+    if (!previous.primary.valid() || previous.peerRelative || Functions::identify(previous) != Functions::identify(packet) ||
+        !Ranges::current(previous, &from) || !Ranges::current(packet, &to)) return false;
+    // Neighbours in a voltage table are one decimal apart.
+    if ((from > to ? from - to : to - from) != 1 || std::signbit(previous.primary.si) != std::signbit(packet.primary.si)) return false;
+    const uint32_t before = previous.rawMagnitude, now = packet.rawMagnitude;
+    return before >= ShiftMinimumCounts && (before > now ? before - now : now - before) * ShiftTolerance <= before;
+}
+VoltageSettle::Verdict VoltageSettle::observe(const Result &packet, const Result &previous) {
+    const bool waiting = deferred_;
+    deferred_ = false;
+    const auto function = Functions::identify(packet);
+    if (function == Function::Unknown) return Verdict::Count;
+    unsigned index = None;
+    Ranges::current(packet, &index);
+    const bool switched = function_ != None && unsigned(function) != function_;
+    const bool ranged = !switched && index != None && range_ != None && index != range_;
+    if (switched || index != None) range_ = uint8_t(index);
+    function_ = uint8_t(function);
+    if (Functions::quantity(function) != Quantity::Voltage) { left_ = 0; return Verdict::Count; }
+    // Under the controller's REL a zero is the reference itself.
+    const bool zero = packet.primary.valid() && packet.primary.si == 0 && !packet.peerRelative;
+    const bool confirmed = waiting && zero && index != None && !switched && !ranged;
+    if (switched || ranged || confirmed) left_ = Skipped;
+    if (!left_ || !packet.primary.valid()) return Verdict::Count; // OL and dashes are no number: the zeros may follow.
+    if (!zero) {
+        left_ = 0;
+        deferred_ = ranged && !packet.peerRelative && shifted(packet, previous);
+        return deferred_ ? Verdict::Defer : Verdict::Count;
+    }
+    --left_;
+    return confirmed ? Verdict::SkipBoth : Verdict::Skip;
+}
+bool Session::accumulate(const Result &reading) {
+    return stats_.push(reading.primary, DisplayPrefix::exponent(Resolution::of(reading).quantum()));
+}
 void Session::reselect() {
     resetStatistics(); // The charge stays: only a confirmed packet of another function resets it.
     settle_.clear();
@@ -315,12 +408,17 @@ bool Session::accept(const uint8_t *packet, size_t bytes, uint64_t timestampUs, 
     candidate.sequence = ++sequence_;
     rawBytes_ = uint8_t(bytes < sizeof raw_ ? bytes : sizeof raw_);
     std::memcpy(raw_, packet, rawBytes_);
+    auto verdict = voltageSettle_.observe(candidate, latest_);
+    if (thermocouple_) verdict = VoltageSettle::Verdict::Count;
     latest_ = candidate;
+    // The deferred reading was taken before this packet, so it joins the period before any change below.
+    if (deferred_ && verdict != VoltageSettle::Verdict::SkipBoth) accumulate(shown_);
+    deferred_ = false;
     trendClock(timestampUs); // The DMM's own HOLD starts or ends with this packet.
     // Keep the wire result for DMM command confirmation. The rest of the session works in the
-    // displayed quantity, so HOLD, REL, statistics and history see temperature, not millivolts.
-    if (thermocouple_ || candidate.primary.quantity == Quantity::Temperature)
-        candidate = asTemperature(candidate, temperatureSettings_, thermocouple_, mcuJunction());
+    // displayed quantity: HOLD, REL, statistics and history see the temperature of a thermocouple and
+    // the amperes of a current clamp.
+    candidate = view(latest_);
     // The hold mode sees the packet in the context it settles (before HOLD's stop: a mode's cycle never
     // freezes with the display). While a function command is in flight the hold window cannot use
     // this reading. A local REL that this packet's function change clears does not apply to it.
@@ -368,7 +466,9 @@ bool Session::accept(const uint8_t *packet, size_t bytes, uint64_t timestampUs, 
     }
     if (!candidate.primary.valid()) return true;
     if (trendQuantity_ != candidate.primary.quantity) { resetTrend(); trendQuantity_ = candidate.primary.quantity; }
-    if (stats_.push(candidate.primary, DisplayPrefix::exponent(Resolution::of(candidate).quantum()))) {
+    // What VoltageSettle keeps out of the statistics is shown and drawn like any reading.
+    deferred_ = verdict == VoltageSettle::Verdict::Defer;
+    if (verdict != VoltageSettle::Verdict::Count || accumulate(candidate)) {
         history_.push(candidate.primary.si, trendTime(timestampUs));
         if (kept_) kept_->history.push(candidate.primary.si, trendTime(timestampUs));
     }

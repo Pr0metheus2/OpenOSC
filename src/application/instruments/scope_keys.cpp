@@ -178,30 +178,33 @@ int ApplicationController::triggerStep(int direction, bool fine) {
 // and RUN keeps it; the record's metadata, lease and capture are untouched. FFT keeps its own axis.
 // Issue #93: so is each channel's V/div (its range and probe, F1 Up/Down, the Channel menu, a host),
 // for a calibrated record (an uncalibrated one has no volts to rescale: the change stays pending).
-void ApplicationController::followNextCapture() {
+// Issues #725, #743: a running capture may take seconds to bring its first record at a new time/div or
+// V/div (Normal or Single waiting, a slow Auto). Until then a finite record on show follows both too, with
+// the zoom kept. `record`: the one the view shows, or a new one just before its projection, which then
+// needs no second one.
+void ApplicationController::followNextCapture(const scope::FrameMetadata &record) {
     const auto &model = view_.waveform().model();
-    const auto &m = model.metadata();
     const auto &request = data_.scopeRequest();
     const auto &next = data_.scopeMetadata();
     const auto &current = view_.waveform().options();
     const bool held = data_.scopeHeld() && model.hasFrame() && !current.spectrumOnly();
-    if (!held && !current.heldTimebaseNs && !current.channels[0].heldMillivoltsAtTip && !current.channels[1].heldMillivoltsAtTip)
-        return;
-    auto options = current;
-    options.heldTimebaseNs = held && m.timebaseNs && request.timebaseNs != m.timebaseNs ? request.timebaseNs : 0;
-    bool scales = false;
+    const bool live = !data_.scopeHeld() && !autoBusy() && !data_.zeroBusy() && !request.rolling() && !record.rolling && current.timeView();
+    const uint64_t timebase = (held || live) && record.timebaseNs && request.timebaseNs != record.timebaseNs ? request.timebaseNs : 0;
+    const bool time = timebase != current.heldTimebaseNs;
+    float millivolts[2]{};
     for (unsigned c = 0; c < 2; ++c) {
-        const auto &own = m.channels[c];
+        const auto &own = record.channels[c];
         const auto &target = next.channels[c];
-        const bool differs = held && own.enabled && own.calibrated &&
+        if ((held || live) && own.enabled && own.calibrated &&
             (target.millivoltsPerDivision != own.millivoltsPerDivision || target.probeNumerator != own.probeNumerator ||
-             target.probeDenominator != own.probeDenominator);
-        auto &o = options.channels[c];
-        o.heldMillivoltsAtTip = differs ? float(plot::DisplayScale::nominalMillivolts(target)) : 0;
-        scales |= o.heldMillivoltsAtTip != current.channels[c].heldMillivoltsAtTip;
+             target.probeDenominator != own.probeDenominator))
+            millivolts[c] = float(plot::DisplayScale::nominalMillivolts(target));
     }
-    const bool time = options.heldTimebaseNs != current.heldTimebaseNs;
+    const bool scales = millivolts[0] != current.channels[0].heldMillivoltsAtTip || millivolts[1] != current.channels[1].heldMillivoltsAtTip;
     if (!time && !scales) return;
+    auto options = current;
+    options.heldTimebaseNs = timebase;
+    for (unsigned c = 0; c < 2; ++c) options.channels[c].heldMillivoltsAtTip = millivolts[c];
     if (held) beginHeldView();
     if (held && time && !prefs_.scope.keys.keepZoom) { // By default the new time/div replaces the zoom.
         options.zoom = options.zoomOut = 1;
@@ -210,14 +213,17 @@ void ApplicationController::followNextCapture() {
     view_.waveform().configure(options);
     dataRefresh_ = true;
 }
-// A press must not change the view unseen (issue #89): with no record on show, or one whose memory a
-// capture waiting for its trigger (WAIT) took, nothing redraws it. A running capture that waits for
-// no edge brings its next record in the new view, also when it reuses the shown record's memory
-// meanwhile, as a single slot does on the ZT703S (issue #106). Roll redraws itself; HOLD keeps its record.
+// A press must not change the view unseen (issue #89): with no record on show nothing redraws it. A
+// time view of a finite record always follows, from its stored samples or its drawn columns (issue #725).
+// Any other view needs the samples, which a capture waiting for its trigger (WAIT) may have taken. A
+// running capture that waits for no edge brings its next record in the new view, also when it reuses
+// the shown record's memory meanwhile, as a single slot does on the ZT703S (issue #106). Roll redraws
+// itself; HOLD keeps its record.
 bool ApplicationController::viewFollows() const {
     const auto &model = view_.waveform().model();
     if (!model.hasFrame()) return false;
-    return model.metadata().rolling || data_.scopeRecordStored() || (!data_.scopeHeld() && !data_.scopeWaiting());
+    return model.metadata().rolling || model.windowFollows() || data_.scopeRecordStored() ||
+           (!data_.scopeHeld() && !data_.scopeWaiting());
 }
 void ApplicationController::moveTrace(uint32_t keys, uint32_t now, bool fine) {
     const bool held = data_.scopeHeld();
@@ -438,7 +444,7 @@ void ApplicationController::scaleKeys(uint32_t keys, uint32_t now, uint32_t repe
         view_.notify(Tooltip::Unavailable, tr(TextId::MsgFinishDataTransferFirst), now);
         return;
     }
-    if (held) followNextCapture();
+    if (held) followNextCapture(view_.waveform().model().metadata());
     if (!scopeAdjustmentsEnabled()) return;
     const auto &active = data_.scopeRequest();
     const auto activeRange = active.frontend.range[selectedChannel_];

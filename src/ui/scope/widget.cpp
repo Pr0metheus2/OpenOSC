@@ -76,6 +76,9 @@ bool WaveformWidget::configure(const plot::Options &options) {
         lv_obj_invalidate(object_);
     return true;
 }
+void WaveformWidget::filters(const plot::ChannelFilters &filters) {
+    if (model_.filters(filters) && object_) lv_obj_invalidate(object_);
+}
 void WaveformWidget::clear() {
     model_.clear();
     if (object_)
@@ -173,6 +176,11 @@ void WaveformWidget::counter(const char *text, uint32_t color) {
     overlayLabel(counter_, text, color, palette_.background);
     // Math and eye labels move with the counter, including on a held trace.
     if (wasVisible != bool(*text) && (options().math != plot::Math::Off || options().mode == plot::Mode::Eye)) lv_obj_invalidate(object_);
+}
+bool WaveformWidget::previewWindow() {
+    if (!model_.previewWindow()) return false;
+    if (object_) lv_obj_invalidate(object_);
+    return true;
 }
 void WaveformWidget::previewPositions(const scope::FrameMetadata *next, const scope::TriggerSettings *trigger) {
     if (model_.previewPositions(next, trigger) && object_)

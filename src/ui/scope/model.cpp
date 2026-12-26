@@ -1,4 +1,5 @@
 #include "openosc/ui/scope/model.hpp"
+#include "openosc/ui/scope/display_scale.hpp"
 #include "openosc/ui/scope/trigger_phase.hpp"
 #include <algorithm>
 #include <cmath>
@@ -89,6 +90,18 @@ bool Model::configure(const Options &options) {
     dirty_ = true;
     return true;
 }
+bool Model::filters(const ChannelFilters &filters) {
+    if (filters == filters_) return false;
+    const bool refilter = !filters.sameFiltering(filters_);
+    for (unsigned c = 0; c < 2; ++c) // The trace on show is still the earlier filter's: no tag until it is projected.
+        if (filters.channels[c] != filters_.channels[c]) { filtered_[c] = false; filterIssues_[c] = MathIssue::None; }
+    filters_ = filters;
+    if (!refilter) return true; // Only the tags: a repaint.
+    // The traces' trails and averages were of the other values (the waterfall and the eye keep theirs).
+    if (options_.mode == Mode::Time || options_.mode == Mode::SpectrumOverlay) clearHistory();
+    dirty_ = true;
+    return true;
+}
 bool Model::project(const scope::FrameView &frame, unsigned width, unsigned height, uint32_t now,
                     const ColumnCache *cache) {
     if (!frame.valid() || width > MaximumWidth || height > MaximumHeight) {
@@ -176,6 +189,7 @@ bool Model::project(const scope::FrameView &frame, unsigned width, unsigned heig
                             m.timebaseNs == metadata_.timebaseNs && m.samplesPerSecond.numerator == metadata_.samplesPerSecond.numerator &&
                             m.samplesPerSecond.denominator == metadata_.samplesPerSecond.denominator;
     viewport_ = next;
+    storage_.drawn = options_.timeView() ? DrawnWindow{next.startQ16, next.spanQ16} : DrawnWindow{};
     metadata_ = m;
     projectedTriggerX_ = int16_t(keepMarker ? viewport_.keptX(triggerPosition(), projectedTriggerX_) : viewport_.positionX(triggerPosition()));
     triggerX_ = projectedTriggerX_;
@@ -263,12 +277,35 @@ void Model::trigger(scope::Channel channel, double codes) {
         triggerLevel_ = codes;
     }
 }
+bool Model::previewWindow() {
+    if (!dirty_ || !windowFollows()) return false;
+    // The crossing found in the samples stays the trigger's place in every window of this record. An
+    // aggregating window does not use it; keep it there for the next one that does.
+    const uint16_t phase = viewport_.phaseQ16;
+    Viewport next;
+    if (!next.calculate(metadata_, options_, viewport_.width, viewport_.height, phase)) return false;
+    next.phaseQ16 = phase;
+    if (next == viewport_) return false;
+    viewport_ = next;
+    const int x = viewport_.positionX(triggerPosition());
+    triggerX_ = int16_t(triggerX_ + x - projectedTriggerX_); // A previewed pretrigger moves along.
+    projectedTriggerX_ = int16_t(x);
+    return true;
+}
+Axis Model::shownAxis(unsigned channel) const {
+    Axis axis = axes_[channel];
+    if (dirty_ && windowFollows() &&
+        !axis.configure(metadata_.channels[channel], options_.channels[channel], viewport_.height, projectedDivisions_))
+        axis = axes_[channel];
+    axis.origin = int16_t(axes_[channel].origin + positionOffsets_[channel]);
+    return axis;
+}
 bool Model::previewPositions(const scope::FrameMetadata *next, const scope::TriggerSettings *trigger) {
-    const bool time = options_.mode == Mode::Time || options_.mode == Mode::SpectrumOverlay;
+    const bool time = options_.timeView();
     // Repeated edits can rearm capture faster than a record completes. Move only the
     // marker and guide until a matching record supplies their actual position.
     int x = projectedTriggerX_;
-    if (valid_ && !dirty_ && time && next && trigger && !held_ && !metadata_.rolling && metadata_.pretriggerKnown) {
+    if (windowFollows() && next && trigger && !held_ && metadata_.pretriggerKnown) {
         const uint32_t point = (metadata_.samples - 1) * trigger->position / 1000;
         if (point != metadata_.pretrigger) x = viewport_.pretriggerX(metadata_, options_, point);
     }
@@ -281,8 +318,8 @@ bool Model::previewPositions(const scope::FrameMetadata *next, const scope::Trig
             const auto &target = next->channels[c];
             if (shown.enabled && target.enabled && shown.calibrated && target.calibrated &&
                 shown.calibrationCrc == target.calibrationCrc && shown.coupling == target.coupling &&
-                shown.millivoltsPerDivision == target.millivoltsPerDivision && shown.voltsPerCode == target.voltsPerCode &&
-                shown.probeNumerator == target.probeNumerator && shown.probeDenominator == target.probeDenominator) {
+                (Axis::held(shown, options_.channels[c]) || shown.voltsPerCode == target.voltsPerCode) &&
+                !DisplayScale::voltsPending(metadata_, options_, *next, c)) { // On show at the next V/div.
                 const int position = Axis::base(target) + options_.channels[c].positionPermille - 500;
                 offset = Axis::positionOrigin(position, viewport_.height, projectedDivisions_) - axes_[c].origin;
             }

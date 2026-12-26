@@ -14,6 +14,7 @@
 #include "openosc/ui/settings/menu.hpp"
 #include "openosc/ui/settings/properties.hpp"
 #include "openosc/ui/settings/view.hpp"
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -336,6 +337,43 @@ void test_dmm_function_memory_setting_round_trip() {
         TEST_ASSERT_EQUAL(f4.currentLoop, decoded.meter.f4.currentLoop);
     }
     initial.meter.f2Priority = MeterPreferences::F2Priorities;
+    TEST_ASSERT_FALSE(initial.valid());
+}
+
+// Measurement > Current clamp (GitHub #741): in the file as the clamp's mV/A, only while it is on; a file
+// without the key, or with a clamp this firmware does not know, reads as Off.
+void test_meter_current_clamp_round_trip() {
+    using Clamp = dmm::CurrentClamp;
+    Preferences initial, decoded;
+    static char json[PreferencesJson::MaxBytes + 1];
+    TEST_ASSERT_EQUAL_UINT(Clamp::Off, initial.meter.clamp);
+    const char *const stored[] = {"", "\"clamp_mv_per_a\":100", "\"clamp_mv_per_a\":10", "\"clamp_mv_per_a\":1"};
+    for (const auto scale : {Clamp::MillivoltsPerAmpere100, Clamp::MillivoltsPerAmpere10, Clamp::MillivoltsPerAmpere1, Clamp::Off}) {
+        initial.meter.clamp = scale;
+        const size_t bytes = PreferencesJson::encode(initial, json, sizeof json);
+        TEST_ASSERT_GREATER_THAN_UINT(0, bytes);
+        std::string text(json, bytes);
+        text.erase(std::remove_if(text.begin(), text.end(), [](char c) { return std::strchr(" \r\n", c); }), text.end());
+        const auto at = text.find("\"clamp_mv_per_a\"");
+        TEST_ASSERT_EQUAL(scale != Clamp::Off, at != std::string::npos);
+        if (scale != Clamp::Off) {
+            const std::string key = stored[scale];
+            TEST_ASSERT_EQUAL_STRING_LEN(key.c_str(), text.c_str() + at, key.size());
+            TEST_ASSERT_TRUE(text[at + key.size()] == ',' || text[at + key.size()] == '}');
+        }
+        TEST_ASSERT_TRUE(PreferencesJson::parse(json, bytes, decoded));
+        TEST_ASSERT_EQUAL_UINT(scale, decoded.meter.clamp);
+    }
+    initial.meter.clamp = Clamp::MillivoltsPerAmpere100;
+    const std::string base(json, PreferencesJson::encode(initial, json, sizeof json));
+    const auto key = base.find("\"clamp_mv_per_a\""), value = base.find("100", key);
+    TEST_ASSERT_TRUE(key != std::string::npos && value != std::string::npos);
+    for (const char *unknown : {"50", "0", "-10", "\"100\"", "true"}) {
+        const std::string file = std::string(base).replace(value, 3, unknown);
+        TEST_ASSERT_TRUE_MESSAGE(PreferencesJson::parse(file.c_str(), file.size(), decoded), unknown);
+        TEST_ASSERT_EQUAL_UINT_MESSAGE(Clamp::Off, decoded.meter.clamp, unknown);
+    }
+    initial.meter.clamp = Clamp::Count;
     TEST_ASSERT_FALSE(initial.valid());
 }
 
@@ -885,6 +923,21 @@ void test_voltage_warning_settings_round_trip() {
     }
 }
 
+// The key guide's F1-F4 held: the QC check in the DMM (GitHub #751), nothing in the generator.
+void test_key_guide_function_key_holds() {
+    for (unsigned l = 0; l < i18n::languageCount(); ++l) {
+        i18n::select(uint8_t(l));
+        for (unsigned key = 0; key < ScopeKeys::FunctionCount; ++key) {
+            char guide[96];
+            ui::KeyGuide::value(2 * key + 1, MeasurementMode::Multimeter, {}, guide, sizeof guide);
+            TEST_ASSERT_EQUAL_STRING(tr(TextId::QcTitle), guide);
+            ui::KeyGuide::value(2 * key + 1, MeasurementMode::Generator, {}, guide, sizeof guide);
+            TEST_ASSERT_EQUAL_STRING(tr(TextId::NoneValue), guide);
+        }
+    }
+    i18n::select(0);
+}
+
 // Measurement > Alerts > Diode tones (GitHub #49, ZT703S): off by default and then absent from the file; on
 // round-trips; a wrong type keeps it off and the rest of the file loads.
 void test_diode_tones_settings_round_trip() {
@@ -934,12 +987,14 @@ int main() {
     RUN_TEST(test_memory_page_accounting);
     RUN_TEST(test_every_settings_page_in_every_language);
     RUN_TEST(test_dmm_function_memory_setting_round_trip);
+    RUN_TEST(test_meter_current_clamp_round_trip);
     RUN_TEST(test_companion_retention_round_trip);
     RUN_TEST(test_adjustment_popups_setting_round_trip);
     RUN_TEST(test_scope_keep_zoom_setting_round_trip);
     RUN_TEST(test_scope_invert_scale_keys_setting_round_trip);
     RUN_TEST(test_scope_scale_steps_setting_round_trip);
     RUN_TEST(test_scope_hold_assignments);
+    RUN_TEST(test_key_guide_function_key_holds);
     RUN_TEST(test_scope_auto_offset_setting_round_trip);
     RUN_TEST(test_power_generator_reference_setting_round_trip);
     RUN_TEST(test_backlight_timeout_minutes_round_trip);
