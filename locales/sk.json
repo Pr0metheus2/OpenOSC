@@ -1115,7 +1115,7 @@
         "qc_beep": "Pípnutie",
         "qc_results": "Výsledky",
         "qc_pass": "OK",
-        "qc_fail": "CHYBA",
+        "qc_fail": "NOK",
         "qc_notice": "MENU ukáže živú hodnotu; zmerajte súčiastku alebo zdroj a znova stlačte MENU na uloženie.",
         "qc_no_limits": "Nenastavené limity",
         "qc_other_function": "Limity sú pre {function}",
@@ -1408,7 +1408,7 @@
         "settings_saved_to": "Uložené: {file}",
         "unsaved_discarded": "Neuložené zmeny boli zahodené. {result}",
         "result_ok": "OK",
-        "result_fail": "CHYBA",
+        "result_fail": "NOK",
         "result_pending": "čaká sa",
         "result_not_applicable": "Neuplatňuje sa",
         "preferences_applied": {
