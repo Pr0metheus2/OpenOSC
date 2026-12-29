@@ -1,18 +1,18 @@
 #ifndef OPENOSC_PLUGIN_ABI_H
 #define OPENOSC_PLUGIN_ABI_H
 /*
- * OpenOSC plugin ABI 0.1: the one definition of what the instrument, a plugin and the packager agree on.
+ * OpenOSC plugin ABI 0.4: the one definition of what the instrument, a plugin and the packager agree on.
  * Included by the firmware (C++17), by a plugin (C11, wasm32) and by host tools, so it is plain C with
  * fixed layouts. The guide for authors is docs/PLUGINS.md.
  *
- * All integers and IEEE 754 binary64 fields are little endian. ABI 0.x may change: the host accepts a
- * file only when both version numbers match.
+ * All integers and IEEE 754 binary64 fields are little endian. The 0.4 host also runs 0.1, 0.2 and 0.3 packages
+ * with their original layouts and limits. All extensions use previously unused space in the same page.
  */
 #include <stddef.h>
 #include <stdint.h>
 
 #define OSC_ABI_MAJOR 0
-#define OSC_ABI_MINOR 1
+#define OSC_ABI_MINOR 4
 
 #ifdef __cplusplus
 #define OSC_STATIC_ASSERT(condition, message) static_assert(condition, message)
@@ -28,13 +28,15 @@ extern "C" {
 #define OSC_PACKAGE_PARAM_BYTES 40u
 #define OSC_PACKAGE_CRC_OFFSET 92u
 #define OSC_MAX_PARAMS 4u
+#define OSC_BLOCK_PARAMS 12u
 #define OSC_MAX_DECIMALS 6u
 #define OSC_MAX_WASM_BYTES 16384u
-#define OSC_MAX_PACKAGE_BYTES (OSC_PACKAGE_HEADER_BYTES + OSC_MAX_PARAMS * OSC_PACKAGE_PARAM_BYTES + OSC_MAX_WASM_BYTES)
+#define OSC_MAX_PACKAGE_BYTES (OSC_PACKAGE_HEADER_BYTES + OSC_BLOCK_PARAMS * OSC_PACKAGE_PARAM_BYTES + OSC_MAX_WASM_BYTES)
 
 /* What a plugin computes on: the kind and the source together. */
 enum {
     OSC_KIND_SCALAR = 1, /* osc_eval_v1: one displayed DMM reading in, one number out. */
+    OSC_KIND_EXTENSION = 3, /* 0.3: stateful event processing and typed results. */
     OSC_KIND_BLOCK = 2   /* osc_step_v1: a Scope record in blocks, or a generator table. */
 };
 /* The sources of OSC_KIND_SCALAR. The reading arrives in the base unit given here. */
@@ -46,13 +48,15 @@ enum {
     OSC_SOURCE_RESISTANCE = 5,  /* ohm */
     OSC_SOURCE_CAPACITANCE = 6, /* F */
     OSC_SOURCE_FREQUENCY = 7,   /* Hz */
-    OSC_SOURCE_TEMPERATURE = 8  /* degrees Celsius */
+    OSC_SOURCE_TEMPERATURE = 8, /* degrees Celsius */
+    OSC_SOURCE_CONTINUITY = 9   /* 0.2: live ohms in continuity mode */
 };
 /* The sources of OSC_KIND_BLOCK. */
 enum {
     OSC_SOURCE_SCOPE_CH1 = 1,
     OSC_SOURCE_SCOPE_CH2 = 2,
-    OSC_SOURCE_AWG = 3
+    OSC_SOURCE_AWG = 3,
+    OSC_SOURCE_FACE = 4 /* 0.2: rasterise ten DMM digits once, before they are needed. */
 };
 
 /*
@@ -73,11 +77,32 @@ typedef struct OscPackageHeader {
     char id[32];
     char name[24];
     char unit[8];        /* Of a scalar result. A block plugin names its units in OscReadout: "-" here. */
-    uint8_t param_count; /* 0..OSC_MAX_PARAMS */
+    uint8_t param_count; /* 0..OSC_MAX_PARAMS, or up to OSC_BLOCK_PARAMS for a block in 0.2. */
     uint8_t decimals;    /* Decimal places of a scalar result, 0..OSC_MAX_DECIMALS. */
-    uint8_t reserved[10];
+    uint8_t reserved[10]; /* 0.2 and 0.4: reserved[0] is the profile's feature bits. 0.3: required and optional port masks, two little-endian u32s. Unused bytes zero. */
     uint32_t crc32;      /* As in zlib, over bytes [0, 92) and then [96, end of file). */
 } OscPackageHeader;
+
+/* Requested facilities. The instrument controls when an action is allowed. */
+enum {
+    OSC_FEATURE_HOLD = 1u << 0,
+    OSC_FEATURE_LOG = 1u << 1,
+    OSC_FEATURE_SAVE = 1u << 2,
+    OSC_FEATURE_TICKS = 1u << 3,
+    OSC_FEATURE_VIDEO = 1u << 4,
+    OSC_FEATURE_DUAL = 1u << 5,
+    OSC_FEATURE_KEY = 1u << 6,
+    OSC_FEATURE_REFERENCE = 1u << 7
+};
+
+/* Scalar 0.2 only. The result selects a native visual cue instead of a second reading. */
+enum {
+    OSC_METER_INDICATOR = 1u << 0,
+    OSC_INDICATOR_OFF = 0,
+    OSC_INDICATOR_YELLOW = 1,
+    OSC_INDICATOR_WHITE = 2,
+    OSC_INDICATOR_TOP = 3
+};
 
 /* ---- The module ----------------------------------------------------------------------------------- */
 
@@ -98,6 +123,8 @@ typedef struct OscPackageHeader {
 
 #define OSC_MEMORY_BYTES 65536u
 #define OSC_INPUT_OFFSET 16u
+#define OSC_CONTEXT_OFFSET 1024u
+#define OSC_REQUEST_OFFSET 3072u
 #define OSC_OUTPUT_OFFSET 4096u
 #define OSC_GUEST_OFFSET 8192u
 
@@ -111,11 +138,14 @@ typedef struct OscPackageHeader {
 /* WebAssembly instructions one call may take. The host stops a call that needs more and unloads the module. */
 #define OSC_EVAL_INSTRUCTIONS 2048u
 #define OSC_STEP_INSTRUCTIONS 4096u
+#define OSC_SCOPE_MAX_STEPS 32768u
 
 /* What osc_step_v1 returns. Any other value stops the plugin and is shown as its error code. */
 enum {
     OSC_DONE = 0, /* The job is finished: the host publishes what the steps wrote. */
-    OSC_MORE = 1  /* The whole block was used: call again, with the next one. Not allowed on OSC_INPUT_LAST. */
+    OSC_MORE = 1, /* Use the next block. Invalid on OSC_INPUT_LAST. */
+    OSC_AGAIN = 2, /* Scope 0.2: continue on this block, even the last one. */
+    OSC_SEEK = 3   /* Scope 0.2: continue from OscRequest.next_offset. */
 };
 
 /* ---- The block profile's input --------------------------------------------------------------------- */
@@ -128,8 +158,10 @@ enum {
 
 enum {
     OSC_INPUT_FIRST = 1u << 0,  /* A new job starts: forget the one before, finished or not. */
-    OSC_INPUT_LAST = 1u << 1,   /* The job's last call: return OSC_DONE. */
-    OSC_INPUT_AMPERES = 1u << 2 /* A current probe is set for the channel: "volts" below are amperes. */
+    OSC_INPUT_LAST = 1u << 1,    /* The block reaches the end of the record or the AWG step limit. */
+    OSC_INPUT_AMPERES = 1u << 2, /* A current probe is set for the channel: "volts" below are amperes. */
+    OSC_INPUT_TICK = 1u << 3,    /* A single idle call without samples. Return OSC_DONE. */
+    OSC_INPUT_FACE = 1u << 4     /* Digit atlas. As AWG, but no point limits. Return A8 rows. */
 };
 
 /*
@@ -171,6 +203,79 @@ typedef struct OscInput {
 #define OSC_OUTPUT_ROWS 16u
 #define OSC_READOUTS 2u
 
+/* Block 0.2. The host refreshes these fields on each step. Treat them as read-only. */
+enum {
+    OSC_CONTEXT_HELD = 1u << 0,
+    OSC_CONTEXT_ARMED = 1u << 1,
+    OSC_CONTEXT_KEY = 1u << 2,
+    OSC_CONTEXT_OTHER = 1u << 3,
+    OSC_CONTEXT_REFERENCE = 1u << 4,
+    OSC_CONTEXT_OTHER_AMPERES = 1u << 5 /* 0.3: the second channel is current. */
+};
+
+typedef struct OscContext {
+    uint32_t now_ms, record_ms; /* Wrapping millisecond counters. Use unsigned subtraction for intervals. */
+    uint32_t flags, dropped;    /* OSC_CONTEXT_* and the number of abandoned jobs. */
+    double params[OSC_BLOCK_PARAMS]; /* Includes the first four in OscInput for compatibility. */
+    double other_per_code, other_offset;
+    uint8_t other[OSC_BLOCK_SAMPLES]; /* Synchronous input from the other channel when OTHER is set. */
+    uint8_t ref_low[OSC_CANVAS_WIDTH], ref_high[OSC_CANVAS_WIDTH]; /* Reference envelope in ADC codes. */
+} OscContext;
+
+/* The host clears this area before every step. An action is a request on OSC_DONE only. */
+enum {
+    OSC_ACTION_HOLD = 1u << 0,
+    OSC_ACTION_LOG = 1u << 1,
+    OSC_ACTION_RAW = 1u << 2,
+    OSC_ACTION_CSV = 1u << 3,
+    OSC_ACTION_PNG = 1u << 4
+};
+
+typedef struct OscRequest {
+    uint32_t next_offset; /* First sample for OSC_SEEK, strictly less than total. */
+    uint32_t actions;     /* Scope: OSC_ACTION_* bits. Select at most one file format. */
+    uint32_t awg_rate;    /* AWG: suggested samples per second. Zero keeps the current rate. */
+} OscRequest;
+
+/* ABI 0.4: foreground Scope blocks. These regions and 0.3 events are mutually exclusive. */
+#define OSC_STREAM_WIDTH 300u
+#define OSC_STREAM_HEIGHT 160u
+#define OSC_STREAM_ROWS 4u
+#define OSC_STREAM_OFFSET 2048u
+#define OSC_STREAM_RESULT_OFFSET 3104u
+#define OSC_STREAM_TAPS 16u
+enum { OSC_STREAM_RGB565 = 0, OSC_STREAM_YUYV = 1, OSC_STREAM_GRAY8 = 2, OSC_STREAM_PLANAR = 3 };
+/* One byte per sample of Y, U and V (300, 150, 150). Each plane is a byte offset in the
+ * page after this step's filter, or OSC_STREAM_CONSTANT + a byte for a uniform plane. */
+#define OSC_STREAM_CONSTANT 65536u
+typedef struct OscStreamPlanes {
+    uint32_t y, u, v;
+} OscStreamPlanes;
+OSC_STATIC_ASSERT(sizeof(OscStreamPlanes) == 12, "stream planes");
+
+/* A row format and an optional native operation on bytes of the module's page. Cleared before each call.
+ * Output i uses bytes starting at source + floor(i * stride / 65536). With taps, accumulate the signed
+ * products in Q8, add bias, round to nearest (ties up) and saturate to a byte. Without taps, just sample.
+ * The entire source span must be in the page and disjoint from OscStreamResult. */
+typedef struct OscStream {
+    uint32_t format, count; /* count 1..512 for the next call, 0 for none (required with OSC_DONE). */
+    uint32_t source, stride, taps;
+    int32_t bias; /* -65536..65536, Q8. */
+    int16_t weights[OSC_STREAM_TAPS];
+    uint32_t threshold; /* 0..255 */
+} OscStream;
+
+typedef struct OscStreamResult {
+    uint32_t minimum, maximum, sum;
+    uint32_t crossing; /* First i > 0 where samples[i-1] < threshold <= samples[i], or 0. */
+    uint8_t samples[OSC_BLOCK_SAMPLES];
+} OscStreamResult;
+
+OSC_STATIC_ASSERT(sizeof(OscStream) == 60 && OSC_STREAM_OFFSET + sizeof(OscStream) <= OSC_REQUEST_OFFSET, "stream layout");
+OSC_STATIC_ASSERT(sizeof(OscStreamResult) == 528 && OSC_STREAM_RESULT_OFFSET + sizeof(OscStreamResult) <= OSC_OUTPUT_OFFSET, "stream result");
+OSC_STATIC_ASSERT(OSC_CONTEXT_OFFSET + sizeof(OscContext) <= OSC_STREAM_OFFSET &&
+                  OSC_REQUEST_OFFSET + sizeof(OscRequest) <= OSC_STREAM_RESULT_OFFSET, "stream inputs");
+
 /* RGB332: red in bits 7..5, green in bits 4..2, blue in bits 1..0. */
 #define OSC_RGB332(r, g, b) ((uint8_t)(((r) & 0xE0u) | (((g) & 0xE0u) >> 3) | (((b) & 0xC0u) >> 6)))
 
@@ -206,8 +311,136 @@ typedef struct OscOutput {
     union {
         uint8_t rows[OSC_OUTPUT_ROWS][OSC_CANVAS_WIDTH]; /* rows[0] is row first_row. */
         uint16_t codes[OSC_AWG_MAX_POINTS];
+        uint16_t stream[OSC_STREAM_ROWS][OSC_STREAM_WIDTH]; /* 0.4: RGB565 or Y0 U Y1 V. */
+        OscStreamPlanes planes[OSC_STREAM_ROWS];
+        uint8_t gray[OSC_STREAM_ROWS][OSC_STREAM_WIDTH]; /* 0.4: tightly packed GRAY8. */
     };
 } OscOutput;
+
+/* ---- 0.3 extensions: osc_step_v1 with a page, including the 0.2 input/context/readouts ---- */
+enum {
+    OSC_PORT_HOLD = 1u << 0,
+    OSC_PORT_LOG = 1u << 1,
+    OSC_PORT_SAVE = 1u << 2,
+    OSC_PORT_TIMER = 1u << 3,
+    OSC_PORT_RECORD = 1u << 4,
+    OSC_PORT_DUAL = 1u << 5,
+    OSC_PORT_KEY = 1u << 6,
+    OSC_PORT_REFERENCE = 1u << 7,
+    OSC_PORT_METER = 1u << 8,
+    OSC_PORT_LIVE = 1u << 9,
+    OSC_PORT_TRACE = 1u << 10,
+    OSC_PORT_MARKER = 1u << 11,
+    OSC_PORT_DECODER = 1u << 12,
+    OSC_PORT_EDGES = 1u << 13,
+    OSC_PORT_FFT = 1u << 14,
+    OSC_PORT_CURSORS = 1u << 15,
+    OSC_PORT_PANEL = 1u << 16,
+    OSC_PORT_STORE = 1u << 17,
+    OSC_PORT_COMMAND = 1u << 18,
+    OSC_PORT_CAPTURE = 1u << 19,
+    OSC_PORT_SINGLE = 1u << 20,
+    OSC_PORT_GENERATOR = 1u << 21,
+    OSC_PORT_RANGE = 1u << 22,
+    OSC_PORT_STATS = 1u << 23,
+};
+#define OSC_KNOWN_PORTS 0xffffffu
+#define OSC_EVENT_OFFSET 2048u
+#define OSC_STORE_OFFSET 3088u
+#define OSC_REPLY_OFFSET 6784u
+#define OSC_STORE_BYTES 256u
+#define OSC_MAX_EDGES 64u
+#define OSC_FFT_BANDS 64u
+#define OSC_TRACE_POINTS 640u
+#define OSC_MARKERS 16u
+#define OSC_PACKETS 192u
+#define OSC_WIDGETS 24u
+#define OSC_STEP_POINTS 48u
+#define OSC_STEP_PACKETS 6u
+#define OSC_STEP_WIDGETS 12u
+#define OSC_STEP_MARKERS 4u
+enum {
+    OSC_EVENT_START = 1, OSC_EVENT_RECORD = 2, OSC_EVENT_METER = 3, OSC_EVENT_KEY = 4,
+    OSC_EVENT_TIMER = 5, OSC_EVENT_SETTINGS = 6, OSC_EVENT_COMMAND = 7, OSC_EVENT_RESULT = 8,
+    OSC_EVENT_FFT = 9
+};
+enum {
+    OSC_METER_VALID = 1, OSC_METER_HELD = 2, OSC_METER_AUTO = 4, OSC_METER_RELATIVE = 8,
+    OSC_METER_GAP = 16, OSC_METER_AC = 32
+};
+enum {
+    OSC_CONTROL_TIMEBASE = 1, OSC_CONTROL_RANGE = 2, OSC_CONTROL_TRIGGER = 3, OSC_CONTROL_SINGLE = 4,
+    OSC_CONTROL_FREQUENCY = 5, OSC_CONTROL_RESTORE = 6, OSC_CONTROL_AUTO = 7
+};
+enum {
+    OSC_RESULT_OK = 1, OSC_RESULT_BUSY = 2, OSC_RESULT_DENIED = 3, OSC_RESULT_INVALID = 4,
+    OSC_RESULT_UNSUPPORTED = 5, OSC_RESULT_STALE = 6
+};
+enum {
+    OSC_WIDGET_TEXT = 1, OSC_WIDGET_LINE = 2, OSC_WIDGET_BOX = 3
+};
+
+typedef struct OscEdge {
+    uint32_t index, level;
+} OscEdge;
+
+typedef struct OscEvent {
+    uint32_t kind, ports, key, result;
+    uint32_t cursor_a, cursor_b; /* Record indices or OSC_NO_TRIGGER. */
+    uint32_t meter_flags, meter_sequence, meter_ms, meter_source;
+    double meter_value, meter_secondary; /* Base units. Invalid values are NaN. */
+    char command[64]; /* A PLUG:EXEC message, copied verbatim. */
+    uint32_t edge_count, initial_level;
+    OscEdge edges[OSC_MAX_EDGES]; /* Rising (1) or falling (0) crossing of code 128. */
+    double minimum, maximum, mean, rms; /* Block statistics in unsigned code units. */
+    double fft_hz; /* Frequency span of one band. */
+    float bands[OSC_FFT_BANDS]; /* Peak amplitudes of consecutive FFT bands. */
+    uint32_t store_size, operation; /* Bytes at OSC_STORE_OFFSET. Operation completed for RESULT. */
+    /* STATS + DUAL: calibrated moments over this block inside both cursors (inclusive), or the whole
+     * block without a cursor pair. Zero count if the channels cannot be calibrated or no samples intersect. */
+    uint32_t pair_count, peak_index;
+    double sum_xx, sum_xy, sum_yy, peak_xy;
+} OscEvent;
+
+typedef struct OscControl {
+    uint32_t op, channel;
+    double value;
+} OscControl;
+typedef struct OscPoint {
+    uint32_t index;
+    float value;
+} OscPoint;
+typedef struct OscMarker {
+    uint32_t index;
+    char text[20];
+} OscMarker;
+typedef struct OscPacket {
+    uint32_t first, last, value, flags;
+    char text[32];
+} OscPacket;
+typedef struct OscWidget {
+    uint32_t kind;
+    int16_t x, y, x2, y2;
+    uint32_t rgb;
+    char text[24];
+} OscWidget;
+
+typedef struct OscReply {
+    OscControl control; /* One operation, on OSC_DONE only. */
+    uint32_t point_count, marker_count, packet_count, widget_count;
+    uint32_t store_size; /* Nonzero replaces the private data when the user saves settings. */
+    uint32_t clear_panel;
+    OscPoint points[OSC_STEP_POINTS];
+    OscMarker markers[OSC_STEP_MARKERS];
+    OscPacket packets[OSC_STEP_PACKETS];
+    OscWidget widgets[OSC_STEP_WIDGETS];
+} OscReply;
+
+OSC_STATIC_ASSERT(sizeof(OscEvent) == 984 && OSC_EVENT_OFFSET + sizeof(OscEvent) <= OSC_REQUEST_OFFSET, "event layout");
+OSC_STATIC_ASSERT(sizeof(OscReply) == 1288 && OSC_REPLY_OFFSET + sizeof(OscReply) <= OSC_GUEST_OFFSET, "reply layout");
+OSC_STATIC_ASSERT(OSC_CONTEXT_OFFSET + sizeof(OscContext) <= OSC_EVENT_OFFSET, "context precedes event");
+OSC_STATIC_ASSERT(OSC_OUTPUT_OFFSET + sizeof(OscOutput) <= OSC_REPLY_OFFSET, "output precedes reply");
+OSC_STATIC_ASSERT(OSC_REQUEST_OFFSET + sizeof(OscRequest) <= OSC_STORE_OFFSET && OSC_STORE_OFFSET + OSC_STORE_BYTES <= OSC_OUTPUT_OFFSET, "store layout");
 
 /* ---- The layouts, the same for every compiler ------------------------------------------------------ */
 
@@ -227,7 +460,10 @@ OSC_STATIC_ASSERT(offsetof(OscInput, volts_per_code) == 56, "input layout");
 OSC_STATIC_ASSERT(offsetof(OscInput, params) == 72, "input layout");
 OSC_STATIC_ASSERT(offsetof(OscInput, samples) == 104, "input layout");
 OSC_STATIC_ASSERT(sizeof(OscInput) == 616, "input layout");
-OSC_STATIC_ASSERT(OSC_INPUT_OFFSET % 8 == 0 && OSC_INPUT_OFFSET + sizeof(OscInput) <= OSC_OUTPUT_OFFSET, "input fits its page");
+OSC_STATIC_ASSERT(OSC_INPUT_OFFSET % 8 == 0 && OSC_INPUT_OFFSET + sizeof(OscInput) <= OSC_CONTEXT_OFFSET, "input fits its page");
+OSC_STATIC_ASSERT(sizeof(OscContext) == 960 && offsetof(OscContext, other) == 128, "context layout");
+OSC_STATIC_ASSERT(OSC_CONTEXT_OFFSET % 8 == 0 && OSC_CONTEXT_OFFSET + sizeof(OscContext) <= OSC_REQUEST_OFFSET, "context fits its page");
+OSC_STATIC_ASSERT(sizeof(OscRequest) == 12 && OSC_REQUEST_OFFSET + sizeof(OscRequest) <= OSC_OUTPUT_OFFSET, "request layout");
 
 OSC_STATIC_ASSERT(sizeof(OscReadout) == 32, "readout layout");
 OSC_STATIC_ASSERT(offsetof(OscOutput, readouts) == 16, "output layout");

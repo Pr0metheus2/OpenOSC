@@ -1,10 +1,12 @@
 #pragma once
 #include "openosc/plugin/manifest.hpp"
+#include "openosc/plugin/stream.hpp"
 
 namespace openosc {
 class DataAccess;
 class Filesystem;
 namespace plugin {
+class Extension;
 // The one plugin of the application (docs/PLUGINS.md): the list of /openosc/PLUGINS, the selected file read
 // and checked, and the module run on what the instrument measures.
 //
@@ -15,13 +17,18 @@ namespace plugin {
 // the capture or an output.
 class Session {
 public:
-    static constexpr unsigned Files = 32, NameBytes = 64, Parameters = 4, Readouts = 2;
+    static constexpr unsigned Files = 32, NameBytes = 64, Parameters = 12, Readouts = 2;
     static constexpr unsigned Width = 160, Height = 120; // pixels(): rows of RGB332.
     static Session &instance();
     Session(const Session &) = delete;
     Session &operator=(const Session &) = delete;
 
     void init(); // Before the first service(): clears the memory the startup code leaves alone.
+#ifdef OPENOSC_GD32H737
+    // The display lends a frame between refreshes. Return it only after closing the browser and the module.
+    void attach(uint16_t *frame);
+    bool release();
+#endif
 
     // The plugins on the screen, the list and the selected file's card: browse() starts reading the list (again
     // too), closeBrowser() closes every file and gives up a reading under way. An enabled module goes on.
@@ -43,12 +50,17 @@ public:
     const Manifest *manifest() const;
     double param(unsigned index) const;
     void setParam(unsigned index, double value); // Within the manifest's limits. The result is made again.
+    bool saveProfile(); // The user's explicit request on the card. Never persists permissions.
 
     bool enable();  // False: error(). Refused while reading().
     void disable(); // The module and its result go. The file stays selected.
     bool active() const;
-    // One bounded piece of work, from the main loop's own pass (Runtime). Also with the list open.
+    // One bounded piece of work, from the main loop's own pass (Runtime): one call of the module at most. Also
+    // with the list open.
     void service(DataAccess &data, uint32_t now);
+    // A job is under way and its next call can follow at once: a caller with time left in its pass may repeat
+    // service() while this is true. False between jobs, so the application acts on each result first.
+    bool working() const;
 
     // Why the last action, file or call failed; "" when none did. An error in a module stops it.
     const char *error() const;
@@ -62,6 +74,9 @@ public:
     double value() const;
     // The Scope profile: the last complete picture (Width x Height) and up to Readouts numbers of its record.
     const uint8_t *pixels() const; // nullptr: none yet.
+    // Attach the exclusive trace history only while the foreground picture is open. nullptr releases it.
+    void stream(DataAccess &data, uint8_t *history);
+    StreamFrame frame() const;
     uint32_t record() const;       // The sequence of the record this result is of. 0: that is still being made.
     unsigned readouts() const;
     const char *readoutLabel(unsigned index) const;
@@ -71,6 +86,26 @@ public:
     // The AWG profile: the checked table (codes 0..4095). The application loads it when the user asks.
     unsigned awgCount() const; // 0: none.
     const uint16_t *awgCodes() const;
+    uint32_t awgRate() const;  // Samples a second the module suggests, unchecked. 0: the rate in force.
+
+    // What a Scope module of ABI 0.2 may have beside the record, each if its manifest()->features ask for it.
+    // Everything but the channel is off until the application sets it on the running module, and goes with it.
+    //
+    // The user lets the module's requests through. The session applies none: takeActions() gives the OSC_ACTION_*
+    // of the last job done, once, and no further job starts before they are taken.
+    void arm(bool enabled);
+    bool armed() const;
+    uint32_t takeActions();
+    bool tick() const; // The last job done was an idle call: its result is of no record.
+    Extension *extension() const;
+    void cursors(uint32_t first, uint32_t second);
+    void key(uint32_t code = 3);        // The user's key for the module: the next job's first call has it.
+    // The reference trace's envelope, Width codes each, copied; nullptr: none. Of the channel in force.
+    void reference(const uint8_t *low, const uint8_t *high);
+    // The channel a Scope module works on: the package's, or for ABI 0.2 the user's own choice. Another one
+    // drops the result and the reference. disable() keeps it, as the settings.
+    uint8_t channel() const; // OSC_SOURCE_*. 0: no manifest().
+    void channel(uint8_t source);
 
 private:
     Session() = default;

@@ -1668,6 +1668,7 @@
         "controls_math_coupling": "Звʼязок MATH",
         "controls_capture_reference": "Зафіксувати еталон CH{channel}",
         "controls_clear": {
+            "lite": "Очистити історію",
             "full": "Очистити історію та еталон",
             "short": "Очистити історію"
         },
@@ -2210,6 +2211,10 @@
         "plot_filter_period": {
             "full": "CH{channel} без фільтра: потрібен період мережі на екрані",
             "short": "CH{channel} без фільтра: збільште час/под"
-        }
+        },
+        "companion_beeper_group": "Зумер",
+        "companion_beeper_title": "ЗУМЕР",
+        "companion_beeper_pitch": "Висота тону",
+        "companion_beeper_test": "Пробний сигнал"
     }
 }

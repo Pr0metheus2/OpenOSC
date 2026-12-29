@@ -1401,7 +1401,7 @@
     "controls_cursor_b_level": "커서 b 레벨",
     "controls_math_coupling": "MATH 커플링",
     "controls_capture_reference": "CH{channel} 기준 수집",
-    "controls_clear": "이력과 기준 지우기",
+    "controls_clear": {"full": "이력과 기준 지우기", "lite": "이력 지우기"},
     "controls_samples": "샘플",
     "controls_interpolation": "보간",
     "controls_fft_source": "FFT 소스",
@@ -1892,6 +1892,10 @@
         "plot_filter_period": {
             "full": "CH{channel} 필터 미적용: 화면에 전원 한 주기 필요",
             "short": "CH{channel} 필터 미적용: 시간/div 늘리기"
-        }
+        },
+        "companion_beeper_group": "부저",
+        "companion_beeper_title": "부저",
+        "companion_beeper_pitch": "음 높이",
+        "companion_beeper_test": "테스트 비프"
     }
 }

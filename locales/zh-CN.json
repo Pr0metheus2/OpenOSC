@@ -1432,7 +1432,7 @@
         "controls_cursor_b_level": "光标 b 电平",
         "controls_math_coupling": "MATH 耦合",
         "controls_capture_reference": "捕获 CH{channel} 参考波形",
-        "controls_clear": "清除历史与参考波形",
+        "controls_clear": {"full": "清除历史与参考波形", "lite": "清除历史"},
         "controls_samples": "采样点",
         "controls_interpolation": "插值",
         "controls_fft_source": "FFT 信源",
@@ -1950,6 +1950,10 @@
         "plot_filter_period": {
             "full": "CH{channel} 未滤波：屏幕上需一个市电周期",
             "short": "CH{channel} 未滤波：请增大时基"
-        }
+        },
+        "companion_beeper_group": "蜂鸣器",
+        "companion_beeper_title": "蜂鸣器",
+        "companion_beeper_pitch": "音调",
+        "companion_beeper_test": "测试鸣响"
     }
 }

@@ -1614,6 +1614,7 @@
         "controls_math_coupling": "Связь MATH",
         "controls_capture_reference": "Записать опорный CH{channel}",
         "controls_clear": {
+            "lite": "Очистить историю",
             "full": "Очистить историю и опорный",
             "short": "Очистить историю"
         },
@@ -2164,6 +2165,10 @@
         "plot_filter_period": {
             "full": "CH{channel} без фильтра: нужен период сети на экране",
             "short": "CH{channel} без фильтра: увеличьте время/дел"
-        }
+        },
+        "companion_beeper_group": "Зуммер",
+        "companion_beeper_title": "ЗУММЕР",
+        "companion_beeper_pitch": "Высота тона",
+        "companion_beeper_test": "Пробный сигнал"
     }
 }
