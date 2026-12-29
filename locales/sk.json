@@ -888,7 +888,11 @@
         "no_data_value": "Žiadne dáta",
         "analyze_title": "ANALÝZA",
         "analyze_display": "Zobrazenie",
-        "analyze_cursors": "Kurzorové značky",
+        "analyze_cursors": {
+            "full": "Kurzorové značky",
+            "short": "Kurz. značky",
+            "compact": "Kurz. zn."
+        },
         "analyze_layout": "Rozloženie obrazovky",
         "analyze_colors": "Farby",
         "analyze_decoder": "Dekodér",
